@@ -22,13 +22,15 @@ export default function Navbar({ company, onOpenQuote }) {
     >
       <div className="container">
         <Link className="navbar-brand brand-lockup me-0" to="/" onClick={closeMenu}>
-          <img
-            src={company.logo}
-            alt="Ola-Shai Ventures Logo"
-            className="brand-logo-badge"
-            width="46"
-            height="46"
-          />
+          <span className="brand-logo-wrap">
+            <img
+              src={company.logo}
+              alt="Ola-Shai Ventures Logo"
+              className="brand-logo-badge"
+              width="46"
+              height="46"
+            />
+          </span>
           <span>
             <span className="brand-title">{company.name}</span>
             <span className="brand-subtitle">Electrical &amp; Industrial</span>

@@ -25,11 +25,16 @@
   --bs-body-color: #475569;
 }
 
+html {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   color: var(--secondary);
   background-color: var(--surface);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -193,6 +198,14 @@ a:hover {
   gap: 12px;
 }
 
+.brand-logo-wrap {
+  perspective: 800px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
 .brand-logo-badge {
   width: 46px;
   height: 46px;
@@ -203,6 +216,39 @@ a:hover {
   padding: 4px;
   object-fit: contain;
   flex-shrink: 0;
+  transform-style: preserve-3d;
+  animation: logo-flip-3d 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.logo-flip {
+  transform-style: preserve-3d;
+  animation: logo-flip-3d 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.brand-logo-badge:hover,
+.logo-flip:hover {
+  animation-play-state: paused;
+}
+
+@keyframes logo-flip-3d {
+  0%, 72% {
+    transform: rotateY(0deg);
+  }
+  86% {
+    transform: rotateY(180deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-logo-badge,
+  .logo-flip {
+    animation: none;
+  }
 }
 
 .brand-title {
@@ -335,10 +381,13 @@ a:hover {
 
 .hero-visual-inner--logo {
   padding: 1.75rem;
+  perspective: 1000px;
 }
 
 .hero-visual-inner--logo img {
   object-fit: contain;
+  animation: logo-flip-3d 6s ease-in-out infinite;
+  transform-style: preserve-3d;
 }
 
 .hero-controls-bar {
@@ -846,4 +895,102 @@ a:focus-visible {
   right: 24px;
   bottom: 24px;
   z-index: 99;
+}
+
+/*** Mobile Viewport & Responsive Tuning ***/
+@media (max-width: 991.98px) {
+  .site-navbar .navbar-nav .nav-link {
+    margin-inline: 0;
+    padding: 10px 4px;
+  }
+
+  .hero-modern {
+    min-height: auto;
+  }
+
+  .hero-content-wrap {
+    padding-block: 2.75rem 3.25rem;
+  }
+
+  .page-header {
+    padding-block: 3rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .brand-logo-badge {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-title {
+    font-size: 0.98rem;
+  }
+
+  .brand-subtitle {
+    font-size: 0.62rem;
+  }
+
+  .hero-title {
+    font-size: 2.05rem;
+  }
+
+  .hero-lead {
+    font-size: 0.96rem;
+  }
+
+  .hero-visual-card {
+    padding: 1rem;
+  }
+
+  .about-media-grid {
+    gap: 0.75rem;
+  }
+
+  .about-media-card img {
+    height: 210px;
+  }
+
+  .about-media-card--offset {
+    margin-top: 1.5rem;
+  }
+
+  .experience-floating-badge {
+    padding: 0.85rem 1rem;
+    min-width: 118px;
+  }
+
+  .experience-floating-badge .display-5 {
+    font-size: 1.85rem;
+  }
+
+  .feature-showcase-card {
+    padding: 1.5rem 1.25rem 4.25rem;
+  }
+
+  .btn-play-modern {
+    left: 50%;
+    right: auto;
+    bottom: 16px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .btn-play-modern:hover {
+    transform: translateX(-50%) scale(1.03);
+  }
+
+  .facts-modern,
+  .projects-section {
+    padding-block: 3.25rem;
+  }
+
+  .cta-banner {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .back-to-top {
+    right: 16px;
+    bottom: 16px;
+  }
 }

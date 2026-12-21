@@ -4,9 +4,9 @@ export default function FeaturesSection({ features, onOpenVideo }) {
       <div className="container py-4">
         <div className="row g-5 align-items-center">
           <div className="col-lg-6">
-            <div className="feature-showcase-card">
+            <div className="feature-showcase-card" style={{ perspective: '1000px' }}>
               <img
-                className="img-fluid w-100"
+                className="img-fluid w-100 logo-flip"
                 src="/img/ola-shai-one.png"
                 alt="Ola-Shai Ventures Industrial Emblem"
                 style={{ maxHeight: '360px', objectFit: 'contain' }}

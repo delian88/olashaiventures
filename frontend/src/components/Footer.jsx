@@ -56,13 +56,15 @@ export default function Footer({ company, onOpenQuote }) {
           <div className="row g-5">
             <div className="col-lg-4 col-md-6">
               <div className="d-flex align-items-center gap-3 mb-3">
-                <img
-                  src={company.logo}
-                  alt="Ola-Shai Ventures Logo"
-                  className="brand-logo-badge"
-                  width="44"
-                  height="44"
-                />
+                <span className="brand-logo-wrap">
+                  <img
+                    src={company.logo}
+                    alt="Ola-Shai Ventures Logo"
+                    className="brand-logo-badge"
+                    width="44"
+                    height="44"
+                  />
+                </span>
                 <div>
                   <h5 className="text-white mb-0">{company.name}</h5>
                   <span className="small text-primary fw-semibold">
