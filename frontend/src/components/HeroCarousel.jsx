@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
-export default function HeroCarousel({ slides }) {
+export default function HeroCarousel({ slides, onOpenQuote }) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     if (slides.length <= 1) return undefined;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % slides.length);
-    }, 6000);
+    }, 6500);
     return () => clearInterval(timer);
   }, [slides.length]);
 
@@ -18,66 +18,106 @@ export default function HeroCarousel({ slides }) {
   const isLogoSlide = current.image.includes('ola-shai-one');
 
   return (
-    <section className="container-fluid px-0 mb-5 hero-carousel" aria-label="Featured Highlights">
-      <div className="hero-slide">
-        <img
-          src={current.image}
-          alt={current.title}
-          className={`hero-slide-img ${isLogoSlide ? 'hero-slide-img--logo' : ''}`}
-        />
-        <div className="hero-caption">
-          <div className="container">
-            <div className="row justify-content-center">
-              <div className="col-lg-10 text-start">
-                <p className="fs-5 fw-medium text-primary text-uppercase mb-3">
-                  {current.eyebrow}
-                </p>
-                <h1 className="display-1 text-white mb-4 mb-md-5">{current.title}</h1>
-                <Link to={current.ctaLink || '/about'} className="btn btn-primary py-3 px-5">
-                  {current.ctaLabel || 'Explore More'}
-                </Link>
+    <section className="hero-modern" aria-label="Featured Highlights">
+      <img
+        src="/img/electric.jpg"
+        alt=""
+        aria-hidden="true"
+        className="hero-bg-photo"
+      />
+
+      <div className="container hero-content-wrap">
+        <div className="row align-items-center g-5">
+          <div className="col-lg-7">
+            <span className="section-eyebrow section-eyebrow--dark">
+              <i className="bi bi-lightning-charge-fill" aria-hidden="true" />
+              {current.eyebrow}
+            </span>
+
+            <h1 className="hero-title mb-4">{current.title}</h1>
+
+            <p className="hero-lead mb-4">
+              Trusted electrical, power &amp; energy, civil, gas, and industrial
+              engineering partner delivering safe, compliant, on-time execution across
+              Lagos and Nigeria.
+            </p>
+
+            <div className="d-flex flex-wrap gap-3">
+              <Link
+                to={current.ctaLink || '/service'}
+                className="btn btn-primary px-4 py-3 d-inline-flex align-items-center gap-2"
+              >
+                <span>{current.ctaLabel || 'Explore More'}</span>
+                <i className="bi bi-arrow-right" aria-hidden="true" />
+              </Link>
+              <button
+                type="button"
+                className="btn btn-outline-light px-4 py-3"
+                onClick={onOpenQuote}
+              >
+                Request A Quote
+              </button>
+            </div>
+
+            {slides.length > 1 && (
+              <div className="hero-controls-bar">
+                <button
+                  type="button"
+                  className="hero-nav-btn"
+                  aria-label="Previous slide"
+                  onClick={() =>
+                    setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length)
+                  }
+                >
+                  <i className="bi bi-chevron-left" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  className="hero-nav-btn"
+                  aria-label="Next slide"
+                  onClick={() => setActiveIndex((prev) => (prev + 1) % slides.length)}
+                >
+                  <i className="bi bi-chevron-right" aria-hidden="true" />
+                </button>
+                <div className="d-flex align-items-center gap-2 ms-2" role="tablist">
+                  {slides.map((slide, idx) => (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={idx === activeIndex}
+                      aria-label={`Slide ${idx + 1}`}
+                      className={`hero-dot ${idx === activeIndex ? 'is-active' : ''}`}
+                      onClick={() => setActiveIndex(idx)}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="col-lg-5">
+            <div className="hero-visual-card">
+              <div
+                className={`hero-visual-inner ${
+                  isLogoSlide ? 'hero-visual-inner--logo' : ''
+                }`}
+              >
+                <img src={current.image} alt={current.title} />
+              </div>
+              <div className="d-flex justify-content-between align-items-center text-white pt-3 px-1">
+                <div>
+                  <div className="fw-bold small">20+ Years Experience</div>
+                  <div className="text-white-50 small">1,839+ Completed Projects</div>
+                </div>
+                <span className="badge rounded-pill bg-primary px-3 py-2">
+                  24/7 Support
+                </span>
               </div>
             </div>
           </div>
         </div>
       </div>
-
-      {slides.length > 1 && (
-        <>
-          <button
-            type="button"
-            className="hero-control hero-control--prev"
-            aria-label="Previous slide"
-            onClick={() =>
-              setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length)
-            }
-          >
-            <i className="bi bi-chevron-left" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className="hero-control hero-control--next"
-            aria-label="Next slide"
-            onClick={() => setActiveIndex((prev) => (prev + 1) % slides.length)}
-          >
-            <i className="bi bi-chevron-right" aria-hidden="true" />
-          </button>
-
-          <div className="hero-dots" role="tablist" aria-label="Slide navigation">
-            {slides.map((slide, idx) => (
-              <button
-                key={slide.id}
-                type="button"
-                role="tab"
-                aria-selected={idx === activeIndex}
-                aria-label={`Go to slide ${idx + 1}`}
-                className={`hero-dot ${idx === activeIndex ? 'is-active' : ''}`}
-                onClick={() => setActiveIndex(idx)}
-              />
-            ))}
-          </div>
-        </>
-      )}
     </section>
   );
 }

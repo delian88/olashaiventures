@@ -11,48 +11,55 @@ export default function ProjectsSection({ projects }) {
   }
 
   return (
-    <section className="container-fluid projects-section py-5 my-5">
+    <section className="projects-section">
       <div className="container">
-        <div className="text-center mx-auto mt-3" style={{ maxWidth: '600px' }}>
-          <p className="fw-medium text-uppercase text-primary mb-2">Our Projects</p>
-          <h2 className="display-5 text-white mb-5">See What We Have Completed Recently</h2>
+        <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5 gap-3">
+          <div style={{ maxWidth: '580px' }}>
+            <span className="section-eyebrow section-eyebrow--dark">Our Projects</span>
+            <h2 className="section-heading text-white mb-0">
+              See What We Have Completed Recently
+            </h2>
+          </div>
+
+          {projects.length > visibleCount && (
+            <div className="d-flex gap-2">
+              <button
+                type="button"
+                className="hero-nav-btn"
+                aria-label="Previous projects"
+                onClick={() =>
+                  setStartIdx((prev) => (prev - 1 + projects.length) % projects.length)
+                }
+              >
+                <i className="bi bi-chevron-left" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className="hero-nav-btn"
+                aria-label="Next projects"
+                onClick={() => setStartIdx((prev) => (prev + 1) % projects.length)}
+              >
+                <i className="bi bi-chevron-right" aria-hidden="true" />
+              </button>
+            </div>
+          )}
         </div>
 
         <div className="row g-4">
           {visibleProjects.map((project) => (
             <div key={project.id} className="col-md-6 col-lg-4">
-              <Link className="project-card" to="/service">
+              <Link className="project-card-modern" to="/service">
                 <img src={project.image} alt={project.title} />
-                <div className="project-card-title">
-                  <h5 className="text-primary mb-0 position-relative">{project.title}</h5>
+                <div className="project-card-overlay">
+                  <span className="small text-primary fw-bold text-uppercase mb-1">
+                    Completed Project
+                  </span>
+                  <h3 className="h4 text-white mb-0">{project.title}</h3>
                 </div>
               </Link>
             </div>
           ))}
         </div>
-
-        {projects.length > visibleCount && (
-          <div className="d-flex justify-content-center gap-3 mt-4">
-            <button
-              type="button"
-              className="btn btn-primary btn-lg-square rounded-circle"
-              aria-label="Previous projects"
-              onClick={() =>
-                setStartIdx((prev) => (prev - 1 + projects.length) % projects.length)
-              }
-            >
-              <i className="bi bi-chevron-left" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              className="btn btn-primary btn-lg-square rounded-circle"
-              aria-label="Next projects"
-              onClick={() => setStartIdx((prev) => (prev + 1) % projects.length)}
-            >
-              <i className="bi bi-chevron-right" aria-hidden="true" />
-            </button>
-          </div>
-        )}
       </div>
     </section>
   );

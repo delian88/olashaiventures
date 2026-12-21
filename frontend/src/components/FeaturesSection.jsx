@@ -1,45 +1,43 @@
 export default function FeaturesSection({ features, onOpenVideo }) {
   return (
-    <section className="container-xxl py-5">
-      <div className="container">
+    <section className="py-5 my-3">
+      <div className="container py-4">
         <div className="row g-5 align-items-center">
           <div className="col-lg-6">
-            <div className="position-relative me-lg-4 bg-light p-4">
+            <div className="feature-showcase-card">
               <img
                 className="img-fluid w-100"
                 src="/img/ola-shai-one.png"
                 alt="Ola-Shai Ventures Industrial Emblem"
-              />
-              <span
-                className="position-absolute top-50 start-100 translate-middle bg-white rounded-circle d-none d-lg-block"
-                style={{ width: '120px', height: '120px' }}
-                aria-hidden="true"
+                style={{ maxHeight: '360px', objectFit: 'contain' }}
               />
               <button
                 type="button"
-                className="btn-play"
+                className="btn-play-modern"
                 aria-label="Play company overview"
                 onClick={onOpenVideo}
               >
-                <span />
+                <i className="bi bi-play-fill fs-5" aria-hidden="true" />
+                <span>Company Overview</span>
               </button>
             </div>
           </div>
 
           <div className="col-lg-6">
-            <p className="fw-medium text-uppercase text-primary mb-2">Why Choosing Us!</p>
-            <h2 className="display-5 mb-4">Few Reasons Why People Choosing Us!</h2>
-            <div className="row gy-4">
-              {features.map((feature) => (
-                <div key={feature.title} className="col-12">
-                  <div className="d-flex">
-                    <div className="flex-shrink-0 btn-lg-square rounded-circle bg-primary">
-                      <i className="fa fa-check text-white" aria-hidden="true" />
-                    </div>
-                    <div className="ms-4">
-                      <h4>{feature.title}</h4>
-                      <span>{feature.description}</span>
-                    </div>
+            <span className="section-eyebrow">Why Choose Us</span>
+            <h2 className="section-heading mb-4">
+              Few Reasons Why Clients Trust Ola-Shai Ventures
+            </h2>
+
+            <div className="d-flex flex-column gap-3">
+              {features.map((feature, index) => (
+                <div key={feature.title} className="feature-row-card">
+                  <div className="feature-icon-box">
+                    <span className="fw-bold">0{index + 1}</span>
+                  </div>
+                  <div>
+                    <h4 className="h5 mb-1">{feature.title}</h4>
+                    <p className="mb-0 small">{feature.description}</p>
                   </div>
                 </div>
               ))}

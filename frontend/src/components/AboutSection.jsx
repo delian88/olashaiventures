@@ -1,79 +1,72 @@
 export default function AboutSection({ company, capabilities }) {
   return (
-    <section className="container-xxl py-5">
-      <div className="container">
-        <div className="row g-5">
+    <section className="py-5 my-3">
+      <div className="container py-4">
+        <div className="row g-5 align-items-center">
           <div className="col-lg-6">
-            <div className="row gx-3 h-100">
-              <div className="col-6 align-self-start">
-                <img
-                  className="img-fluid w-100"
-                  src={company.brandBanner}
-                  alt="Ola-Shai Ventures Brand"
-                />
+            <div className="about-media-grid">
+              <div className="about-media-card">
+                <img src={company.brandBanner} alt="Ola-Shai Ventures Brand" />
               </div>
-              <div className="col-6 align-self-end">
-                <img
-                  className="img-fluid w-100"
-                  src="/img/electric.jpg"
-                  alt="Industrial Electrical Engineering"
-                />
+              <div className="about-media-card about-media-card--offset">
+                <img src="/img/electric.jpg" alt="Industrial Electrical Engineering" />
+              </div>
+              <div className="experience-floating-badge">
+                <span className="display-5 fw-bold d-block lh-1">
+                  {company.yearsExperience}+
+                </span>
+                <span className="small fw-semibold">Years Experience</span>
               </div>
             </div>
           </div>
 
           <div className="col-lg-6">
-            <p className="fw-medium text-uppercase text-primary mb-2">About Us</p>
-            <h2 className="display-5 mb-4">{company.tagline}</h2>
+            <span className="section-eyebrow">About Us</span>
+            <h2 className="section-heading mb-3">{company.tagline}</h2>
             <p className="mb-4">
               Ola-Shai Ventures delivers dependable electrical, power, civil, mechanical,
               and industrial engineering solutions built for safety, precision, and long-term
               performance.
             </p>
 
-            <div className="d-flex flex-column flex-sm-row align-items-sm-center mb-4 gap-4">
-              <div className="flex-shrink-0 bg-primary p-4 text-center">
-                <span className="display-2 fw-bold text-dark d-block">
-                  {company.yearsExperience}
-                </span>
-                <h5 className="text-white mb-0">Years of</h5>
-                <h5 className="text-white mb-0">Experience</h5>
-              </div>
-              <div>
-                {capabilities.map((item, idx) => (
-                  <p
-                    key={item}
-                    className={idx === capabilities.length - 1 ? 'mb-0' : 'mb-2'}
-                  >
-                    <i className="fa fa-check text-primary me-2" aria-hidden="true" />
-                    {item}
-                  </p>
-                ))}
-              </div>
+            <div className="row g-2 mb-4">
+              {capabilities.map((item) => (
+                <div key={item} className="col-sm-6">
+                  <div className="capability-pill">
+                    <i className="bi bi-check-circle-fill text-primary" aria-hidden="true" />
+                    <span>{item}</span>
+                  </div>
+                </div>
+              ))}
             </div>
 
-            <div className="row pt-2 g-3">
+            <div className="row g-3">
               <div className="col-sm-6">
-                <div className="d-flex align-items-center">
-                  <div className="flex-shrink-0 btn-lg-square rounded-circle bg-primary">
-                    <i className="fa fa-envelope-open text-white" aria-hidden="true" />
+                <a href={`mailto:${company.email}`} className="contact-chip">
+                  <div className="flex-shrink-0 btn-lg-square bg-primary text-white">
+                    <i className="fa fa-envelope-open" aria-hidden="true" />
                   </div>
-                  <div className="ms-3">
-                    <p className="mb-1">Email us</p>
-                    <h6 className="mb-0">{company.email}</h6>
+                  <div className="overflow-hidden">
+                    <span className="d-block small text-muted">Email us</span>
+                    <span className="fw-bold text-dark small text-truncate d-block">
+                      {company.email}
+                    </span>
                   </div>
-                </div>
+                </a>
               </div>
               <div className="col-sm-6">
-                <div className="d-flex align-items-center">
-                  <div className="flex-shrink-0 btn-lg-square rounded-circle bg-primary">
-                    <i className="fa fa-phone-alt text-white" aria-hidden="true" />
+                <a
+                  href={`tel:${company.phone.replace(/\s+/g, '')}`}
+                  className="contact-chip"
+                >
+                  <div className="flex-shrink-0 btn-lg-square bg-primary text-white">
+                    <i className="fa fa-phone-alt" aria-hidden="true" />
                   </div>
-                  <div className="ms-3">
-                    <p className="mb-1">Call us</p>
-                    <h6 className="mb-0">{company.phone}</h6>
+                  <div>
+                    <span className="d-block small text-muted">Call us</span>
+                    <span className="fw-bold text-dark small">{company.phone}</span>
                   </div>
-                </div>
+                </a>
               </div>
             </div>
           </div>

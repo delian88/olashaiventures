@@ -62,10 +62,10 @@ export default function ContactPage({ siteData }) {
         <div className="container">
           <div className="row g-5 justify-content-center mb-5">
             <div className="col-lg-4 col-md-6">
-              <div className="bg-light text-center h-100 p-5">
+              <div className="contact-info-card text-center">
                 <div
-                  className="btn-square bg-white rounded-circle mx-auto mb-4"
-                  style={{ width: '90px', height: '90px' }}
+                  className="btn-square bg-light rounded-circle mx-auto mb-4"
+                  style={{ width: '76px', height: '76px' }}
                 >
                   <i className="fa fa-phone-alt fa-2x text-primary" aria-hidden="true" />
                 </div>
@@ -82,10 +82,10 @@ export default function ContactPage({ siteData }) {
             </div>
 
             <div className="col-lg-4 col-md-6">
-              <div className="bg-light text-center h-100 p-5">
+              <div className="contact-info-card text-center">
                 <div
-                  className="btn-square bg-white rounded-circle mx-auto mb-4"
-                  style={{ width: '90px', height: '90px' }}
+                  className="btn-square bg-light rounded-circle mx-auto mb-4"
+                  style={{ width: '76px', height: '76px' }}
                 >
                   <i className="fa fa-envelope-open fa-2x text-primary" aria-hidden="true" />
                 </div>
@@ -99,10 +99,10 @@ export default function ContactPage({ siteData }) {
             </div>
 
             <div className="col-lg-4 col-md-6">
-              <div className="bg-light text-center h-100 p-5">
+              <div className="contact-info-card text-center">
                 <div
-                  className="btn-square bg-white rounded-circle mx-auto mb-4"
-                  style={{ width: '90px', height: '90px' }}
+                  className="btn-square bg-light rounded-circle mx-auto mb-4"
+                  style={{ width: '76px', height: '76px' }}
                 >
                   <i className="fa fa-map-marker-alt fa-2x text-primary" aria-hidden="true" />
                 </div>
@@ -173,6 +173,7 @@ export default function ContactPage({ siteData }) {
             </div>
 
             <div className="col-lg-6">
+              <div className="contact-form-panel">
               <form
                 ref={formRef}
                 onSubmit={handleSubmit}
@@ -316,6 +317,7 @@ export default function ContactPage({ siteData }) {
                   </div>
                 </div>
               </form>
+              </div>
             </div>
           </div>
         </div>

@@ -7,10 +7,10 @@ import ProjectsSection from '../components/ProjectsSection';
 import TeamSection from '../components/TeamSection';
 import TestimonialsSection from '../components/TestimonialsSection';
 
-export default function HomePage({ siteData, onOpenVideo }) {
+export default function HomePage({ siteData, onOpenVideo, onOpenQuote }) {
   return (
     <>
-      <HeroCarousel slides={siteData.heroSlides} />
+      <HeroCarousel slides={siteData.heroSlides} onOpenQuote={onOpenQuote} />
       <AboutSection company={siteData.company} capabilities={siteData.capabilities} />
       <FactsSection facts={siteData.facts} />
       <FeaturesSection features={siteData.features} onOpenVideo={onOpenVideo} />

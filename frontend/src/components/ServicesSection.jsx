@@ -2,35 +2,41 @@ import { Link } from 'react-router-dom';
 
 export default function ServicesSection({ services }) {
   return (
-    <section className="container-xxl py-5">
-      <div className="container">
-        <div className="text-center mx-auto pb-4" style={{ maxWidth: '600px' }}>
-          <p className="fw-medium text-uppercase text-primary mb-2">Our Services</p>
-          <h2 className="display-5 mb-4">We Provide Best Industrial Services</h2>
+    <section className="py-5 bg-light">
+      <div className="container py-4">
+        <div className="text-center mx-auto mb-5" style={{ maxWidth: '640px' }}>
+          <span className="section-eyebrow">Our Services</span>
+          <h2 className="section-heading mb-3">
+            We Provide Best Industrial Engineering Services
+          </h2>
+          <p className="mb-0">
+            Comprehensive electrical, civil, gas, power, and water engineering built to
+            modern safety and performance standards.
+          </p>
         </div>
 
-        <div className="row gy-5 gx-4">
-          {services.map((service) => (
+        <div className="row g-4">
+          {services.map((service, idx) => (
             <div key={service.id} className="col-md-6 col-lg-4">
-              <div className="service-item">
-                <img className="img-fluid" src={service.image} alt={service.title} />
-                <div className="service-img">
-                  <img className="img-fluid" src={service.image} alt="" aria-hidden="true" />
+              <article className="service-card-modern">
+                <div className="service-card-media">
+                  <img src={service.image} alt={service.title} />
                 </div>
-                <div className="service-detail">
-                  <div className="service-title">
-                    <hr className="w-25" />
-                    <h3 className="mb-0">{service.title}</h3>
-                    <hr className="w-25" />
-                  </div>
-                  <div className="service-text">
-                    <p className="text-white mb-0">{service.description}</p>
-                  </div>
+                <div className="service-card-body">
+                  <span className="text-primary fw-bold small mb-2">
+                    0{idx + 1} / ENGINEERING
+                  </span>
+                  <h3 className="h4 mb-3">{service.title}</h3>
+                  <p className="mb-4 flex-grow-1">{service.description}</p>
+                  <Link
+                    className="fw-bold d-inline-flex align-items-center gap-2 text-primary"
+                    to="/service"
+                  >
+                    <span>Explore Service</span>
+                    <i className="bi bi-arrow-right" aria-hidden="true" />
+                  </Link>
                 </div>
-                <Link className="btn btn-light" to="/service">
-                  Read More
-                </Link>
-              </div>
+              </article>
             </div>
           ))}
         </div>

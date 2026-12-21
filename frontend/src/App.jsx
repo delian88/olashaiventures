@@ -60,6 +60,7 @@ export default function App() {
               <HomePage
                 siteData={siteData}
                 onOpenVideo={() => setVideoOpen(true)}
+                onOpenQuote={() => setQuoteOpen(true)}
               />
             }
           />
@@ -72,13 +73,14 @@ export default function App() {
               <HomePage
                 siteData={siteData}
                 onOpenVideo={() => setVideoOpen(true)}
+                onOpenQuote={() => setQuoteOpen(true)}
               />
             }
           />
         </Routes>
       </main>
 
-      <Footer company={siteData.company} />
+      <Footer company={siteData.company} onOpenQuote={() => setQuoteOpen(true)} />
       <BackToTop />
 
       <QuoteModal

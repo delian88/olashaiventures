@@ -6,53 +6,65 @@ export default function TestimonialsSection({ testimonials }) {
   if (!current) return null;
 
   return (
-    <section className="container-xxl py-5">
-      <div className="container">
-        <div className="text-center mx-auto" style={{ maxWidth: '600px' }}>
-          <p className="fw-medium text-uppercase text-primary mb-2">Testimonial</p>
-          <h2 className="display-5 mb-5">What Our Clients Say!</h2>
+    <section className="py-5 bg-light">
+      <div className="container py-4">
+        <div className="text-center mx-auto mb-5" style={{ maxWidth: '600px' }}>
+          <span className="section-eyebrow">Testimonials</span>
+          <h2 className="section-heading mb-0">What Our Clients Say!</h2>
         </div>
 
-        <div className="testimonial-card text-center">
-          <div className="testimonial-avatar-wrap">
-            <img
-              className="testimonial-avatar"
-              src={current.image}
-              alt={current.name}
-            />
-            <div className="btn-square bg-primary rounded-circle testimonial-quote-badge">
-              <i className="fa fa-quote-left text-white" aria-hidden="true" />
+        <div className="testimonial-modern-box">
+          <div className="d-flex justify-content-between align-items-center mb-3">
+            <div className="text-primary" aria-label="5 out of 5 stars">
+              <i className="bi bi-star-fill me-1" aria-hidden="true" />
+              <i className="bi bi-star-fill me-1" aria-hidden="true" />
+              <i className="bi bi-star-fill me-1" aria-hidden="true" />
+              <i className="bi bi-star-fill me-1" aria-hidden="true" />
+              <i className="bi bi-star-fill" aria-hidden="true" />
             </div>
+            <i
+              className="fa fa-quote-right fa-2x text-primary opacity-25"
+              aria-hidden="true"
+            />
           </div>
 
-          <div className="testimonial-box p-4 p-md-5 mb-4">
-            <p className="mb-3">&ldquo;{current.quote}&rdquo;</p>
-            <h5 className="mb-1">{current.name}</h5>
-            <span className="fst-italic">{current.role}</span>
-          </div>
+          <p className="fs-5 text-dark mb-4 lh-base">&ldquo;{current.quote}&rdquo;</p>
 
-          <div className="d-flex justify-content-center align-items-center gap-3">
-            <button
-              type="button"
-              className="btn btn-outline-primary btn-square rounded-circle"
-              aria-label="Previous testimonial"
-              onClick={() =>
-                setActive((prev) => (prev - 1 + testimonials.length) % testimonials.length)
-              }
-            >
-              <i className="bi bi-arrow-left" aria-hidden="true" />
-            </button>
-            <span className="small text-muted">
-              {active + 1} / {testimonials.length}
-            </span>
-            <button
-              type="button"
-              className="btn btn-outline-primary btn-square rounded-circle"
-              aria-label="Next testimonial"
-              onClick={() => setActive((prev) => (prev + 1) % testimonials.length)}
-            >
-              <i className="bi bi-arrow-right" aria-hidden="true" />
-            </button>
+          <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-3 border-top">
+            <div className="d-flex align-items-center gap-3">
+              <img
+                className="testimonial-avatar"
+                src={current.image}
+                alt={current.name}
+              />
+              <div>
+                <h5 className="mb-0">{current.name}</h5>
+                <span className="small text-muted">{current.role}</span>
+              </div>
+            </div>
+
+            <div className="d-flex align-items-center gap-2">
+              <button
+                type="button"
+                className="btn btn-light btn-square"
+                aria-label="Previous testimonial"
+                onClick={() =>
+                  setActive(
+                    (prev) => (prev - 1 + testimonials.length) % testimonials.length
+                  )
+                }
+              >
+                <i className="bi bi-arrow-left" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary btn-square"
+                aria-label="Next testimonial"
+                onClick={() => setActive((prev) => (prev + 1) % testimonials.length)}
+              >
+                <i className="bi bi-arrow-right" aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
       </div>
