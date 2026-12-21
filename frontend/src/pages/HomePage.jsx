@@ -1,3 +1,4 @@
+import usePageSeo from '../hooks/usePageSeo';
 import HeroCarousel from '../components/HeroCarousel';
 import AboutSection from '../components/AboutSection';
 import FactsSection from '../components/FactsSection';
@@ -8,6 +9,13 @@ import TeamSection from '../components/TeamSection';
 import TestimonialsSection from '../components/TestimonialsSection';
 
 export default function HomePage({ siteData, onOpenVideo, onOpenQuote }) {
+  usePageSeo({
+    title: 'Ola-Shai Ventures — Electrical, Power & Industrial Engineering Solutions',
+    description:
+      'Ola-Shai Ventures is a leader in electrical, power & energy, civil, gas, mechanical, and water treatment engineering in Lagos, Nigeria with over 20 years of proven industrial experience.',
+    path: '/',
+  });
+
   return (
     <>
       <HeroCarousel slides={siteData.heroSlides} onOpenQuote={onOpenQuote} />

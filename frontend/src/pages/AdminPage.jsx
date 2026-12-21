@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import usePageSeo from '../hooks/usePageSeo';
 import PageHeader from '../components/PageHeader';
 import { saveThemeConfig } from '../services/api';
 
@@ -39,6 +40,13 @@ const THEME_OPTIONS = [
 const DEFAULT_PASSCODE = import.meta.env.VITE_ADMIN_PASSCODE || 'olashai-admin-2026';
 
 export default function AdminPage({ themeConfig, onUpdateTheme }) {
+  usePageSeo({
+    title: 'Admin Theme Control — Ola-Shai Ventures',
+    description: 'Manage seasonal Christmas and New Year themes for Ola-Shai Ventures.',
+    path: '/admin',
+    robots: 'noindex, nofollow',
+  });
+
   const [passcode, setPasscode] = useState('');
   const [unlocked, setUnlocked] = useState(false);
   const [authError, setAuthError] = useState('');

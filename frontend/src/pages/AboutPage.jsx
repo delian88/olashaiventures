@@ -1,9 +1,17 @@
+import usePageSeo from '../hooks/usePageSeo';
 import PageHeader from '../components/PageHeader';
 import AboutSection from '../components/AboutSection';
 import FactsSection from '../components/FactsSection';
 import TeamSection from '../components/TeamSection';
 
 export default function AboutPage({ siteData }) {
+  usePageSeo({
+    title: 'About Us — Ola-Shai Ventures | 20+ Years Industrial Engineering',
+    description:
+      'Learn about Ola-Shai Ventures, our leadership team, and 20+ years delivering electrical, power & energy, civil, mechanical, and oil & gas engineering in Lagos, Nigeria.',
+    path: '/about',
+  });
+
   return (
     <>
       <PageHeader title="About Us" />

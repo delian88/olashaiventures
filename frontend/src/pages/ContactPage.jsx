@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import usePageSeo from '../hooks/usePageSeo';
 import PageHeader from '../components/PageHeader';
 import Reveal from '../components/Reveal';
 import { submitContactForm } from '../services/api';
@@ -12,6 +13,13 @@ const INITIAL_FORM = {
 };
 
 export default function ContactPage({ siteData }) {
+  usePageSeo({
+    title: 'Contact Us — Ola-Shai Ventures | Ejigbo, Lagos State',
+    description:
+      'Contact Ola-Shai Ventures at 5 Ona Iwamimo Street, Ejigbo, Lagos State, call +234 803 486 5147, or email info@olashaiventures.com for electrical and industrial engineering quotes.',
+    path: '/contact',
+  });
+
   const { company } = siteData;
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
