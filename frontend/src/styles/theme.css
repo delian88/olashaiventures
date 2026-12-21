@@ -1126,3 +1126,139 @@ a:focus-visible {
     bottom: 16px;
   }
 }
+
+/*** Seasonal Themes: Christmas, New Year & Combined ***/
+:root[data-theme="christmas"] {
+  --primary: #C81E32;
+  --primary-hover: #A61728;
+  --primary-soft: rgba(200, 30, 50, 0.12);
+  --primary-gradient: linear-gradient(135deg, #C81E32 0%, #E03E4F 100%);
+  --dark: #0B3624;
+  --dark-elevated: #114A32;
+  --bs-primary: #C81E32;
+  --bs-primary-rgb: 200, 30, 50;
+  --bs-dark: #0B3624;
+  --bs-dark-rgb: 11, 54, 36;
+}
+
+:root[data-theme="newyear"] {
+  --primary: #D99B16;
+  --primary-hover: #B8800C;
+  --primary-soft: rgba(217, 155, 22, 0.14);
+  --primary-gradient: linear-gradient(135deg, #D99B16 0%, #F5C451 100%);
+  --dark: #08132B;
+  --dark-elevated: #11234A;
+  --bs-primary: #D99B16;
+  --bs-primary-rgb: 217, 155, 22;
+  --bs-dark: #08132B;
+  --bs-dark-rgb: 8, 19, 43;
+}
+
+:root[data-theme="christmas_newyear"] {
+  --primary: #C81E32;
+  --primary-hover: #A61728;
+  --primary-soft: rgba(200, 30, 50, 0.12);
+  --primary-gradient: linear-gradient(135deg, #C81E32 0%, #D99B16 100%);
+  --dark: #0B2536;
+  --dark-elevated: #12374E;
+  --bs-primary: #C81E32;
+  --bs-primary-rgb: 200, 30, 50;
+  --bs-dark: #0B2536;
+  --bs-dark-rgb: 11, 37, 54;
+}
+
+:root[data-theme="christmas"] .hero-modern {
+  background: radial-gradient(circle at 80% 20%, rgba(200, 30, 50, 0.34), transparent 48%),
+    linear-gradient(135deg, #072418 0%, #0E3F2B 55%, #092B1D 100%);
+}
+
+:root[data-theme="newyear"] .hero-modern {
+  background: radial-gradient(circle at 80% 20%, rgba(245, 196, 81, 0.28), transparent 48%),
+    linear-gradient(135deg, #050C1F 0%, #10204A 55%, #08132B 100%);
+}
+
+:root[data-theme="christmas_newyear"] .hero-modern {
+  background: radial-gradient(circle at 82% 18%, rgba(245, 196, 81, 0.26), transparent 42%),
+    radial-gradient(circle at 18% 82%, rgba(200, 30, 50, 0.28), transparent 45%),
+    linear-gradient(135deg, #072219 0%, #0C2338 55%, #161830 100%);
+}
+
+:root[data-theme="newyear"] .btn-primary {
+  color: #08132B;
+}
+
+.festive-banner {
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 500;
+  position: relative;
+  z-index: 1030;
+}
+
+.festive-banner--christmas {
+  background: linear-gradient(90deg, #0B3624 0%, #C81E32 50%, #0B3624 100%);
+}
+
+.festive-banner--newyear {
+  background: linear-gradient(90deg, #08132B 0%, #B8800C 50%, #08132B 100%);
+}
+
+.festive-banner--christmas_newyear {
+  background: linear-gradient(90deg, #0B3624 0%, #C81E32 45%, #D99B16 100%);
+}
+
+.festive-banner-pill {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.festive-overlay-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1015;
+}
+
+/*** Admin Theme Panel ***/
+.admin-theme-card {
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  background: #FFFFFF;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  text-align: left;
+  width: 100%;
+}
+
+.admin-theme-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-theme-card.is-selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+.theme-swatch-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 0.75rem;
+}
+
+.theme-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}

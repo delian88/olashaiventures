@@ -51,3 +51,18 @@ export async function subscribeNewsletter(email) {
     body: JSON.stringify({ email }),
   });
 }
+
+export async function fetchThemeConfig() {
+  const res = await request('/api/theme');
+  return res.data;
+}
+
+export async function saveThemeConfig(config, adminKey) {
+  return request('/api/admin/theme', {
+    method: 'POST',
+    headers: {
+      'X-Admin-Key': adminKey,
+    },
+    body: JSON.stringify({ ...config, adminKey }),
+  });
+}

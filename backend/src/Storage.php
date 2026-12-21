@@ -66,6 +66,42 @@ final class Storage
         }
     }
 
+    public function readObject(string $name): ?array
+    {
+        $file = $this->filePath($name);
+        if (!is_file($file)) {
+            return null;
+        }
+        $raw = file_get_contents($file);
+        if ($raw === false || trim($raw) === '') {
+            return null;
+        }
+        $decoded = json_decode($raw, true);
+        return is_array($decoded) ? $decoded : null;
+    }
+
+    public function writeObject(string $name, array $data): void
+    {
+        $file = $this->filePath($name);
+        $handle = fopen($file, 'c+');
+        if ($handle === false) {
+            throw new \RuntimeException('Unable to open storage file.');
+        }
+
+        try {
+            if (!flock($handle, LOCK_EX)) {
+                throw new \RuntimeException('Unable to lock storage file.');
+            }
+            ftruncate($handle, 0);
+            rewind($handle);
+            fwrite($handle, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+            fflush($handle);
+            flock($handle, LOCK_UN);
+        } finally {
+            fclose($handle);
+        }
+    }
+
     private function filePath(string $collection): string
     {
         $safe = preg_replace('/[^a-z0-9_-]/i', '', $collection) ?: 'data';

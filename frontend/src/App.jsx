@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
+import FestiveBanner from './components/FestiveBanner';
+import FestiveOverlay from './components/FestiveOverlay';
 import Topbar from './components/Topbar';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -10,8 +12,30 @@ import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ServicesPage from './pages/ServicesPage';
 import ContactPage from './pages/ContactPage';
+import AdminPage from './pages/AdminPage';
 import { fallbackSiteData } from './data/fallbackSiteData';
-import { fetchSiteData } from './services/api';
+import { fetchSiteData, fetchThemeConfig } from './services/api';
+
+const THEME_STORAGE_KEY = 'olashai_theme_settings';
+
+const DEFAULT_THEME_CONFIG = {
+  enabled: true,
+  activeTheme: 'christmas_newyear',
+  showEffects: true,
+  bannerText:
+    'Season’s Greetings! Merry Christmas & Happy New Year from Ola-Shai Ventures.',
+};
+
+function loadInitialTheme() {
+  try {
+    const raw = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (!raw) return DEFAULT_THEME_CONFIG;
+    const parsed = JSON.parse(raw);
+    return { ...DEFAULT_THEME_CONFIG, ...parsed };
+  } catch {
+    return DEFAULT_THEME_CONFIG;
+  }
+}
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -23,12 +47,32 @@ function ScrollToTop() {
 
 export default function App() {
   const [siteData, setSiteData] = useState(fallbackSiteData);
+  const [themeConfig, setThemeConfig] = useState(loadInitialTheme);
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [videoOpen, setVideoOpen] = useState(false);
 
+  // Apply active theme attribute on <html>
+  useEffect(() => {
+    const effective =
+      themeConfig.enabled && themeConfig.activeTheme !== 'default'
+        ? themeConfig.activeTheme
+        : 'default';
+    document.documentElement.setAttribute('data-theme', effective);
+  }, [themeConfig]);
+
+  function handleUpdateTheme(nextConfig) {
+    setThemeConfig(nextConfig);
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, JSON.stringify(nextConfig));
+    } catch {
+      // ignore storage quota errors
+    }
+  }
+
   useEffect(() => {
     const apiBase = (import.meta.env.VITE_API_BASE_URL || '').trim();
-    const shouldHydrate = Boolean(apiBase) || import.meta.env.VITE_ENABLE_API_HYDRATION === 'true';
+    const shouldHydrate =
+      Boolean(apiBase) || import.meta.env.VITE_ENABLE_API_HYDRATION === 'true';
     if (!shouldHydrate) return undefined;
 
     let active = true;
@@ -38,9 +82,16 @@ export default function App() {
           setSiteData(data);
         }
       })
-      .catch(() => {
-        // Fallback data already loaded so the site remains usable if PHP server is offline
-      });
+      .catch(() => {});
+
+    fetchThemeConfig()
+      .then((data) => {
+        if (active && data) {
+          handleUpdateTheme(data);
+        }
+      })
+      .catch(() => {});
+
     return () => {
       active = false;
     };
@@ -49,6 +100,8 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
+      <FestiveOverlay themeConfig={themeConfig} />
+      <FestiveBanner themeConfig={themeConfig} />
       <Topbar company={siteData.company} />
       <Navbar company={siteData.company} onOpenQuote={() => setQuoteOpen(true)} />
 
@@ -67,6 +120,15 @@ export default function App() {
           <Route path="/about" element={<AboutPage siteData={siteData} />} />
           <Route path="/service" element={<ServicesPage siteData={siteData} />} />
           <Route path="/contact" element={<ContactPage siteData={siteData} />} />
+          <Route
+            path="/admin"
+            element={
+              <AdminPage
+                themeConfig={themeConfig}
+                onUpdateTheme={handleUpdateTheme}
+              />
+            }
+          />
           <Route
             path="*"
             element={

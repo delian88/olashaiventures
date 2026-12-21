@@ -216,16 +216,22 @@ export default function Footer({ company, onOpenQuote }) {
             </Link>
             . All Rights Reserved.
           </p>
-          <p className="mb-0">
-            Powered By{' '}
-            <a
-              className="fw-semibold text-primary"
-              href={company.poweredBy.url}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {company.poweredBy.name}
-            </a>
+          <p className="mb-0 d-flex align-items-center gap-3">
+            <span>
+              Powered By{' '}
+              <a
+                className="fw-semibold text-primary"
+                href={company.poweredBy.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {company.poweredBy.name}
+              </a>
+            </span>
+            <span aria-hidden="true">·</span>
+            <Link className="text-white-50" to="/admin">
+              Admin
+            </Link>
           </p>
         </div>
       </div>

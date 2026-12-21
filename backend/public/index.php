@@ -7,11 +7,13 @@ require_once __DIR__ . '/../src/Response.php';
 require_once __DIR__ . '/../src/Validator.php';
 require_once __DIR__ . '/../src/Storage.php';
 require_once __DIR__ . '/../src/SiteData.php';
+require_once __DIR__ . '/../src/ThemeSettings.php';
 
 use OlaShai\Cors;
 use OlaShai\Response;
 use OlaShai\SiteData;
 use OlaShai\Storage;
+use OlaShai\ThemeSettings;
 use OlaShai\Validator;
 
 Cors::apply();
@@ -61,6 +63,10 @@ if ($method === 'GET') {
         '/api/testimonials' => Response::json([
             'ok' => true,
             'data' => SiteData::testimonials(),
+        ]),
+        '/api/theme' => Response::json([
+            'ok' => true,
+            'data' => ThemeSettings::get($storage),
         ]),
         default => Response::error('Endpoint not found.', 404),
     };
@@ -182,6 +188,22 @@ if ($method === 'POST') {
             'ok' => true,
             'message' => 'Thank you for subscribing to Ola-Shai Ventures updates!',
         ], 201);
+    }
+
+    if ($path === '/api/admin/theme') {
+        $expectedKey = getenv('ADMIN_SECRET') ?: 'olashai-admin-2026';
+        $providedKey = $_SERVER['HTTP_X_ADMIN_KEY'] ?? (is_string($body['adminKey'] ?? null) ? $body['adminKey'] : '');
+
+        if (!hash_equals($expectedKey, (string) $providedKey)) {
+            Response::error('Invalid admin passcode.', 401);
+        }
+
+        $updated = ThemeSettings::save($storage, $body);
+        Response::json([
+            'ok' => true,
+            'message' => 'Theme settings updated successfully.',
+            'data' => $updated,
+        ]);
     }
 
     Response::error('Endpoint not found.', 404);
