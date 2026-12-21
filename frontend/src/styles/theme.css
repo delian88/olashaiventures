@@ -1262,3 +1262,87 @@ a:focus-visible {
   border: 2px solid #FFFFFF;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
 }
+
+/*** Animated Christmas Tree ***/
+.christmas-tree-corner {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 98;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.28));
+  animation: tree-float 4.5s ease-in-out infinite;
+}
+
+.christmas-tree-svg {
+  width: 96px;
+  height: auto;
+  display: block;
+}
+
+.tree-star {
+  transform-origin: 60px 16px;
+  animation: star-pulse 2.2s ease-in-out infinite;
+}
+
+.tree-light--1 {
+  animation: light-twinkle 1.6s ease-in-out infinite;
+}
+
+.tree-light--2 {
+  animation: light-twinkle 1.9s ease-in-out 0.5s infinite;
+}
+
+.tree-light--3 {
+  animation: light-twinkle 2.1s ease-in-out 1s infinite;
+}
+
+@keyframes tree-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes star-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.14);
+    opacity: 1;
+  }
+}
+
+@keyframes light-twinkle {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .christmas-tree-corner {
+    left: 10px;
+    bottom: 12px;
+  }
+
+  .christmas-tree-svg {
+    width: 68px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-tree-corner,
+  .tree-star,
+  .tree-light--1,
+  .tree-light--2,
+  .tree-light--3 {
+    animation: none;
+  }
+}

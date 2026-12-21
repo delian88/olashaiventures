@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import FestiveBanner from './components/FestiveBanner';
 import FestiveOverlay from './components/FestiveOverlay';
+import ChristmasTree from './components/ChristmasTree';
 import Topbar from './components/Topbar';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -143,6 +144,7 @@ export default function App() {
       </main>
 
       <Footer company={siteData.company} onOpenQuote={() => setQuoteOpen(true)} />
+      <ChristmasTree themeConfig={themeConfig} />
       <BackToTop />
 
       <QuoteModal
