@@ -27,6 +27,10 @@ export default function App() {
   const [videoOpen, setVideoOpen] = useState(false);
 
   useEffect(() => {
+    const apiBase = (import.meta.env.VITE_API_BASE_URL || '').trim();
+    const shouldHydrate = Boolean(apiBase) || import.meta.env.VITE_ENABLE_API_HYDRATION === 'true';
+    if (!shouldHydrate) return undefined;
+
     let active = true;
     fetchSiteData()
       .then((data) => {
