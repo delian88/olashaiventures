@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import HeroVideoBackground from './HeroVideoBackground';
 
 export default function HeroCarousel({ slides, onOpenQuote }) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -19,30 +20,27 @@ export default function HeroCarousel({ slides, onOpenQuote }) {
 
   return (
     <section className="hero-modern" aria-label="Featured Highlights">
-      <img
-        src="/img/electric.jpg"
-        alt=""
-        aria-hidden="true"
-        className="hero-bg-photo"
-      />
+      <HeroVideoBackground />
 
       <div className="container hero-content-wrap">
         <div className="row align-items-center g-5">
-          <div className="col-lg-7">
-            <span className="section-eyebrow section-eyebrow--dark">
+          <div className="col-lg-7" key={`hero-text-${current.id}`}>
+            <span className="section-eyebrow section-eyebrow--dark hero-text-enter">
               <i className="bi bi-lightning-charge-fill" aria-hidden="true" />
               {current.eyebrow}
             </span>
 
-            <h1 className="hero-title mb-4">{current.title}</h1>
+            <h1 className="hero-title mb-4 hero-text-enter--delay-1">
+              {current.title}
+            </h1>
 
-            <p className="hero-lead mb-4">
+            <p className="hero-lead mb-4 hero-text-enter--delay-2">
               Trusted electrical, power &amp; energy, civil, gas, and industrial
               engineering partner delivering safe, compliant, on-time execution across
               Lagos and Nigeria.
             </p>
 
-            <div className="d-flex flex-wrap gap-3">
+            <div className="d-flex flex-wrap gap-3 hero-text-enter--delay-2">
               <Link
                 to={current.ctaLink || '/service'}
                 className="btn btn-primary px-4 py-3 d-inline-flex align-items-center gap-2"
@@ -96,8 +94,8 @@ export default function HeroCarousel({ slides, onOpenQuote }) {
             )}
           </div>
 
-          <div className="col-lg-5">
-            <div className="hero-visual-card">
+          <div className="col-lg-5" key={`hero-visual-${current.id}`}>
+            <div className="hero-visual-card hero-visual-enter">
               <div
                 className={`hero-visual-inner ${
                   isLogoSlide ? 'hero-visual-inner--logo' : ''

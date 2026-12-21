@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { subscribeNewsletter } from '../services/api';
+import Reveal from './Reveal';
 
 export default function Footer({ company, onOpenQuote }) {
   const [email, setEmail] = useState('');
@@ -29,26 +30,28 @@ export default function Footer({ company, onOpenQuote }) {
   return (
     <>
       <section className="container my-5">
-        <div className="cta-banner d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4">
-          <div>
-            <h2 className="text-white mb-2">Ready to Power Your Next Project?</h2>
-            <p className="mb-0 text-white opacity-75">
-              Speak directly with our certified electrical &amp; industrial engineering team.
-            </p>
+        <Reveal variant="zoom">
+          <div className="cta-banner d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4">
+            <div>
+              <h2 className="text-white mb-2">Ready to Power Your Next Project?</h2>
+              <p className="mb-0 text-white opacity-75">
+                Speak directly with our certified electrical &amp; industrial engineering team.
+              </p>
+            </div>
+            <div className="d-flex flex-wrap gap-3 flex-shrink-0">
+              <button
+                type="button"
+                className="btn btn-light text-dark px-4 py-3 fw-bold"
+                onClick={onOpenQuote}
+              >
+                Get A Free Quote
+              </button>
+              <Link to="/contact" className="btn btn-outline-light px-4 py-3">
+                Contact Us
+              </Link>
+            </div>
           </div>
-          <div className="d-flex flex-wrap gap-3 flex-shrink-0">
-            <button
-              type="button"
-              className="btn btn-light text-dark px-4 py-3 fw-bold"
-              onClick={onOpenQuote}
-            >
-              Get A Free Quote
-            </button>
-            <Link to="/contact" className="btn btn-outline-light px-4 py-3">
-              Contact Us
-            </Link>
-          </div>
-        </div>
+        </Reveal>
       </section>
 
       <footer className="footer pt-5 pb-4">

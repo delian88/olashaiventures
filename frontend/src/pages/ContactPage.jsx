@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import PageHeader from '../components/PageHeader';
+import Reveal from '../components/Reveal';
 import { submitContactForm } from '../services/api';
 
 const INITIAL_FORM = {
@@ -62,61 +63,67 @@ export default function ContactPage({ siteData }) {
         <div className="container">
           <div className="row g-5 justify-content-center mb-5">
             <div className="col-lg-4 col-md-6">
-              <div className="contact-info-card text-center">
-                <div
-                  className="btn-square bg-light rounded-circle mx-auto mb-4"
-                  style={{ width: '76px', height: '76px' }}
-                >
-                  <i className="fa fa-phone-alt fa-2x text-primary" aria-hidden="true" />
+              <Reveal variant="up" delay={0} className="h-100">
+                <div className="contact-info-card text-center">
+                  <div
+                    className="btn-square bg-light rounded-circle mx-auto mb-4"
+                    style={{ width: '76px', height: '76px' }}
+                  >
+                    <i className="fa fa-phone-alt fa-2x text-primary" aria-hidden="true" />
+                  </div>
+                  <h4 className="mb-3">Phone Number</h4>
+                  <p className="mb-2">{company.phone}</p>
+                  <p className="mb-4">{company.phone}</p>
+                  <a
+                    className="btn btn-primary px-4"
+                    href={`tel:${company.phone.replace(/\s+/g, '')}`}
+                  >
+                    Call Now <i className="fa fa-arrow-right ms-2" aria-hidden="true" />
+                  </a>
                 </div>
-                <h4 className="mb-3">Phone Number</h4>
-                <p className="mb-2">{company.phone}</p>
-                <p className="mb-4">{company.phone}</p>
-                <a
-                  className="btn btn-primary px-4"
-                  href={`tel:${company.phone.replace(/\s+/g, '')}`}
-                >
-                  Call Now <i className="fa fa-arrow-right ms-2" aria-hidden="true" />
-                </a>
-              </div>
+              </Reveal>
             </div>
 
             <div className="col-lg-4 col-md-6">
-              <div className="contact-info-card text-center">
-                <div
-                  className="btn-square bg-light rounded-circle mx-auto mb-4"
-                  style={{ width: '76px', height: '76px' }}
-                >
-                  <i className="fa fa-envelope-open fa-2x text-primary" aria-hidden="true" />
+              <Reveal variant="up" delay={100} className="h-100">
+                <div className="contact-info-card text-center">
+                  <div
+                    className="btn-square bg-light rounded-circle mx-auto mb-4"
+                    style={{ width: '76px', height: '76px' }}
+                  >
+                    <i className="fa fa-envelope-open fa-2x text-primary" aria-hidden="true" />
+                  </div>
+                  <h4 className="mb-3">Email Address</h4>
+                  <p className="mb-2">{company.email}</p>
+                  <p className="mb-4">{company.supportEmail}</p>
+                  <a className="btn btn-primary px-4" href={`mailto:${company.email}`}>
+                    Email Now <i className="fa fa-arrow-right ms-2" aria-hidden="true" />
+                  </a>
                 </div>
-                <h4 className="mb-3">Email Address</h4>
-                <p className="mb-2">{company.email}</p>
-                <p className="mb-4">{company.supportEmail}</p>
-                <a className="btn btn-primary px-4" href={`mailto:${company.email}`}>
-                  Email Now <i className="fa fa-arrow-right ms-2" aria-hidden="true" />
-                </a>
-              </div>
+              </Reveal>
             </div>
 
             <div className="col-lg-4 col-md-6">
-              <div className="contact-info-card text-center">
-                <div
-                  className="btn-square bg-light rounded-circle mx-auto mb-4"
-                  style={{ width: '76px', height: '76px' }}
-                >
-                  <i className="fa fa-map-marker-alt fa-2x text-primary" aria-hidden="true" />
+              <Reveal variant="up" delay={200} className="h-100">
+                <div className="contact-info-card text-center">
+                  <div
+                    className="btn-square bg-light rounded-circle mx-auto mb-4"
+                    style={{ width: '76px', height: '76px' }}
+                  >
+                    <i className="fa fa-map-marker-alt fa-2x text-primary" aria-hidden="true" />
+                  </div>
+                  <h4 className="mb-3">Office Address</h4>
+                  <p className="mb-4">{company.address}</p>
+                  <a
+                    className="btn btn-primary px-4"
+                    href={company.mapDirectionUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Direction <i className="fa fa-arrow-right ms-2" aria-hidden="true" />
+                  </a>
                 </div>
-                <h4 className="mb-3">Office Address</h4>
-                <p className="mb-4">{company.address}</p>
-                <a
-                  className="btn btn-primary px-4"
-                  href={company.mapDirectionUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Direction <i className="fa fa-arrow-right ms-2" aria-hidden="true" />
-                </a>
-              </div>
+              </Reveal>
             </div>
           </div>
 

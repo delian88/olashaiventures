@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import Reveal from './Reveal';
 
 export default function ProjectsSection({ projects }) {
   const [startIdx, setStartIdx] = useState(0);
@@ -14,12 +15,14 @@ export default function ProjectsSection({ projects }) {
     <section className="projects-section">
       <div className="container">
         <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5 gap-3">
-          <div style={{ maxWidth: '580px' }}>
-            <span className="section-eyebrow section-eyebrow--dark">Our Projects</span>
-            <h2 className="section-heading text-white mb-0">
-              See What We Have Completed Recently
-            </h2>
-          </div>
+          <Reveal variant="text">
+            <div style={{ maxWidth: '580px' }}>
+              <span className="section-eyebrow section-eyebrow--dark">Our Projects</span>
+              <h2 className="section-heading text-white mb-0">
+                See What We Have Completed Recently
+              </h2>
+            </div>
+          </Reveal>
 
           {projects.length > visibleCount && (
             <div className="d-flex gap-2">
@@ -46,17 +49,19 @@ export default function ProjectsSection({ projects }) {
         </div>
 
         <div className="row g-4">
-          {visibleProjects.map((project) => (
-            <div key={project.id} className="col-md-6 col-lg-4">
-              <Link className="project-card-modern" to="/service">
-                <img src={project.image} alt={project.title} />
-                <div className="project-card-overlay">
-                  <span className="small text-primary fw-bold text-uppercase mb-1">
-                    Completed Project
-                  </span>
-                  <h3 className="h4 text-white mb-0">{project.title}</h3>
-                </div>
-              </Link>
+          {visibleProjects.map((project, idx) => (
+            <div key={`${startIdx}-${project.id}`} className="col-md-6 col-lg-4">
+              <Reveal variant="zoom" delay={idx * 100}>
+                <Link className="project-card-modern" to="/service">
+                  <img src={project.image} alt={project.title} />
+                  <div className="project-card-overlay">
+                    <span className="small text-primary fw-bold text-uppercase mb-1">
+                      Completed Project
+                    </span>
+                    <h3 className="h4 text-white mb-0">{project.title}</h3>
+                  </div>
+                </Link>
+              </Reveal>
             </div>
           ))}
         </div>
