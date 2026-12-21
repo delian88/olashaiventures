@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+.env.local
+backend/storage/*.json
+!backend/storage/.gitkeep
