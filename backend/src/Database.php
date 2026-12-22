@@ -205,6 +205,28 @@ final class Database
         self::seedSettingIfMissing($pdo, 'capabilities', $defaults['capabilities']);
         self::seedSettingIfMissing($pdo, 'theme_settings', ThemeSettings::defaults());
 
+        // One-time migration from legacy Ejigbo/placeholder values to updated Victoria Island & team details
+        $companyRaw = $pdo->query("SELECT setting_value FROM site_settings WHERE setting_key = 'company' LIMIT 1")->fetchColumn();
+        if (is_string($companyRaw)) {
+            $companyData = json_decode($companyRaw, true);
+            if (is_array($companyData) && (($companyData['phone'] ?? '') === '+234 803 486 5147' || str_contains(strtoupper((string) ($companyData['address'] ?? '')), 'EJIGBO'))) {
+                $companyData['phone'] = '+234 903 974 2885';
+                $companyData['phoneSecondary'] = '+234 901 711 9044';
+                $companyData['address'] = '11b Sapara Williams Close, Off Adeola Odeku, Victoria Island, Lagos';
+                $companyData['mapDirectionUrl'] = 'https://www.google.com/maps/search/?api=1&query=11b+Sapara+Williams+Close+Off+Adeola+Odeku+Victoria+Island+Lagos';
+                if (($companyData['email'] ?? '') === 'info@olashaiventures.com') {
+                    $companyData['email'] = 'info@olashai.com';
+                }
+                if (($companyData['supportEmail'] ?? '') === 'support@olashaiventures.com') {
+                    $companyData['supportEmail'] = 'support@olashai.com';
+                }
+                $upd = $pdo->prepare("UPDATE site_settings SET setting_value = :v, updated_at = CURRENT_TIMESTAMP WHERE setting_key = 'company'");
+                $upd->execute([':v' => json_encode($companyData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)]);
+            }
+        }
+        $pdo->exec("UPDATE team_members SET name = 'Olanrewaju Victor', role = 'Project Manager' WHERE name = 'Project Lead'");
+        $pdo->exec("UPDATE team_members SET name = 'Balogun Oscar', role = 'Lead Engineer' WHERE name = 'Lead Engineer'");
+
         if ((int) $pdo->query('SELECT COUNT(*) FROM hero_slides')->fetchColumn() === 0) {
             $stmt = $pdo->prepare(
                 'INSERT INTO hero_slides (eyebrow, title, image, cta_label, cta_link, sort_order) VALUES (:eyebrow, :title, :image, :cta_label, :cta_link, :sort_order)'

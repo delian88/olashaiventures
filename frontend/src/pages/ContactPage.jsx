@@ -14,9 +14,9 @@ const INITIAL_FORM = {
 
 export default function ContactPage({ siteData }) {
   usePageSeo({
-    title: 'Contact Us — Ola Shai Global Services Ltd | Ejigbo, Lagos State',
+    title: 'Contact Us — Ola Shai Global Services Ltd | Victoria Island, Lagos',
     description:
-      'Contact Ola Shai Global Services Ltd at 5 Ona Iwamimo Street, Ejigbo, Lagos State, call +234 803 486 5147, or email info@olashaiventures.com for electrical and industrial engineering quotes.',
+      'Contact Ola Shai Global Services Ltd at 11b Sapara Williams Close, Off Adeola Odeku, Victoria Island, Lagos, or call +234 903 974 2885 / +234 901 711 9044.',
     path: '/contact',
   });
 
@@ -81,7 +81,7 @@ export default function ContactPage({ siteData }) {
                   </div>
                   <h4 className="mb-3">Phone Number</h4>
                   <p className="mb-2">{company.phone}</p>
-                  <p className="mb-4">{company.phone}</p>
+                  <p className="mb-4">{company.phoneSecondary || company.phone}</p>
                   <a
                     className="btn btn-primary px-4"
                     href={`tel:${company.phone.replace(/\s+/g, '')}`}
@@ -140,7 +140,7 @@ export default function ContactPage({ siteData }) {
               <iframe
                 title="Ola Shai Global Services Ltd Office Location"
                 className="w-100"
-                src="https://www.google.com/maps?q=5+Ona+Iwamimo+Street+Ejigbo+Lagos&output=embed"
+                src="https://www.google.com/maps?q=11b+Sapara+Williams+Close+Off+Adeola+Odeku+Victoria+Island+Lagos&output=embed"
                 style={{ minHeight: '420px', border: 0 }}
                 loading="lazy"
                 allowFullScreen
@@ -169,7 +169,10 @@ export default function ContactPage({ siteData }) {
                     </div>
                     <div className="ms-3">
                       <h6>Call Us</h6>
-                      <span>{company.phone}</span>
+                      <span className="d-block">{company.phone}</span>
+                      {company.phoneSecondary && (
+                        <span className="d-block">{company.phoneSecondary}</span>
+                      )}
                     </div>
                   </div>
                 </div>

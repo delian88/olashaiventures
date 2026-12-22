@@ -77,7 +77,12 @@ export default function AboutSection({ company, capabilities }) {
                     </div>
                     <div>
                       <span className="d-block small text-muted">Call us</span>
-                      <span className="fw-bold text-dark small">{company.phone}</span>
+                      <span className="fw-bold text-dark small d-block">{company.phone}</span>
+                      {company.phoneSecondary && (
+                        <span className="fw-bold text-dark small d-block">
+                          {company.phoneSecondary}
+                        </span>
+                      )}
                     </div>
                   </a>
                 </Reveal>

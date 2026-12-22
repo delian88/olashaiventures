@@ -17,9 +17,18 @@ export default function Topbar({ company }) {
             <i className="fa fa-phone-alt text-primary" aria-hidden="true" />
             <span>{company.phone}</span>
           </a>
-          <span className="d-none d-xl-inline-flex align-items-center gap-2">
+          {company.phoneSecondary && (
+            <a
+              href={`tel:${company.phoneSecondary.replace(/\s+/g, '')}`}
+              className="text-white-50 d-none d-xl-inline-flex align-items-center gap-2"
+            >
+              <i className="fa fa-phone-alt text-primary" aria-hidden="true" />
+              <span>{company.phoneSecondary}</span>
+            </a>
+          )}
+          <span className="d-none d-xxl-inline-flex align-items-center gap-2">
             <i className="fa fa-map-marker-alt text-primary" aria-hidden="true" />
-            <span>Ejigbo, Lagos State</span>
+            <span>Victoria Island, Lagos</span>
           </span>
         </div>
 

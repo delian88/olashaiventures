@@ -548,8 +548,8 @@ export default function AdminPage({
                       }
                     />
                   </div>
-                  <div className="col-md-4">
-                    <label className="form-label fw-semibold small">Phone</label>
+                  <div className="col-md-6">
+                    <label className="form-label fw-semibold small">Primary Phone</label>
                     <input
                       className="form-control"
                       value={draftSite.company.phone}
@@ -561,7 +561,20 @@ export default function AdminPage({
                       }
                     />
                   </div>
-                  <div className="col-md-4">
+                  <div className="col-md-6">
+                    <label className="form-label fw-semibold small">Secondary Phone</label>
+                    <input
+                      className="form-control"
+                      value={draftSite.company.phoneSecondary || ''}
+                      onChange={(e) =>
+                        setDraftSite((p) => ({
+                          ...p,
+                          company: { ...p.company, phoneSecondary: e.target.value },
+                        }))
+                      }
+                    />
+                  </div>
+                  <div className="col-md-6">
                     <label className="form-label fw-semibold small">Primary Email</label>
                     <input
                       className="form-control"
@@ -574,7 +587,7 @@ export default function AdminPage({
                       }
                     />
                   </div>
-                  <div className="col-md-4">
+                  <div className="col-md-6">
                     <label className="form-label fw-semibold small">Support Email</label>
                     <input
                       className="form-control"

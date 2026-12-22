@@ -37,8 +37,8 @@ final class SmtpMailer
       <p style="margin: 0;"><strong>Your Message:</strong><br>{$safeMessage}</p>
     </div>
     <p style="font-size: 13px; color: #64748b;">
-      Office: 5 Ona Iwamimo Street, Ejigbo, Lagos State<br>
-      Phone: +234 803 486 5147 | Website: https://olashai.com
+      Office: 11b Sapara Williams Close, Off Adeola Odeku, Victoria Island, Lagos<br>
+      Phone: +234 903 974 2885 / +234 901 711 9044 | Website: https://olashai.com
     </p>
   </div>
 </body>

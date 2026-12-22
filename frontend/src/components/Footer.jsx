@@ -82,6 +82,7 @@ export default function Footer({ company, onOpenQuote }) {
               <p className="small mb-2">
                 <i className="fa fa-phone-alt text-primary me-2" aria-hidden="true" />
                 {company.phone}
+                {company.phoneSecondary ? ` / ${company.phoneSecondary}` : ''}
               </p>
               <p className="small mb-3">
                 <i className="fa fa-envelope text-primary me-2" aria-hidden="true" />
