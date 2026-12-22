@@ -62,7 +62,7 @@ export default function Footer({ company, onOpenQuote }) {
                 <span className="brand-logo-wrap">
                   <img
                     src={company.logo}
-                    alt="Ola Shai Global Service Ltd Logo"
+                    alt="Ola Shai Global Services Ltd Logo"
                     className="brand-logo-badge"
                     width="44"
                     height="44"

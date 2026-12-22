@@ -10,8 +10,8 @@ final class SiteData
     {
         return [
             'company' => [
-                'name' => 'OLA SHAI GLOBAL SERVICE LTD',
-                'shortName' => 'Ola Shai Global Service Ltd',
+                'name' => 'OLA SHAI GLOBAL SERVICES LTD',
+                'shortName' => 'Ola Shai Global Services Ltd',
                 'tagline' => 'We Are Leader In Electrical Industrial Market',
                 'yearsExperience' => 20,
                 'phone' => '+234 803 486 5147',
@@ -42,7 +42,7 @@ final class SiteData
                 [
                     'id' => 1,
                     'eyebrow' => 'Welcome to',
-                    'title' => 'OLA SHAI GLOBAL SERVICE LTD',
+                    'title' => 'OLA SHAI GLOBAL SERVICES LTD',
                     'image' => '/img/ola-shai-one.png',
                     'ctaLabel' => 'Explore More',
                     'ctaLink' => '/about',
@@ -158,21 +158,21 @@ final class SiteData
         return [
             [
                 'id' => 1,
-                'quote' => 'Working with Ola Shai Global Service Ltd was a game-changer for our project. Their team delivered exceptional electrical engineering solutions on time and with unmatched precision. From design to installation, every step was handled with professionalism and attention to detail. We couldn’t be happier with the results, and we look forward to partnering with them again in the future.',
+                'quote' => 'Working with Ola Shai Global Services Ltd was a game-changer for our project. Their team delivered exceptional electrical engineering solutions on time and with unmatched precision. From design to installation, every step was handled with professionalism and attention to detail. We couldn’t be happier with the results, and we look forward to partnering with them again in the future.',
                 'name' => 'Mrs. Adeola A',
                 'role' => 'Facility Manager',
                 'image' => '/img/testimonial-1.jpg',
             ],
             [
                 'id' => 2,
-                'quote' => 'Ola Shai Global Service Ltd exceeded our expectations. Their expertise in electrical engineering and their commitment to quality made our project stress-free. We now have a safe, reliable, and efficient system thanks to their work.',
+                'quote' => 'Ola Shai Global Services Ltd exceeded our expectations. Their expertise in electrical engineering and their commitment to quality made our project stress-free. We now have a safe, reliable, and efficient system thanks to their work.',
                 'name' => 'Engr. Michael O',
                 'role' => 'Construction Project Lead',
                 'image' => '/img/profile.png',
             ],
             [
                 'id' => 3,
-                'quote' => 'The professionalism and skill displayed by Ola Shai Global Service Ltd are second to none. They listened to our needs, offered practical solutions, and delivered exactly what they promised — on time and within budget.',
+                'quote' => 'The professionalism and skill displayed by Ola Shai Global Services Ltd are second to none. They listened to our needs, offered practical solutions, and delivered exactly what they promised — on time and within budget.',
                 'name' => 'Mrs. Funke A',
                 'role' => 'Business Owner',
                 'image' => '/img/profile.png',

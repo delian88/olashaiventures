@@ -14,7 +14,7 @@ final class ThemeSettings
             'enabled' => true,
             'activeTheme' => 'christmas_newyear',
             'showEffects' => true,
-            'bannerText' => 'Season’s Greetings! Merry Christmas & Happy New Year from Ola Shai Global Service Ltd.',
+            'bannerText' => 'Season’s Greetings! Merry Christmas & Happy New Year from Ola Shai Global Services Ltd.',
             'updated_at' => gmdate('c'),
         ];
     }

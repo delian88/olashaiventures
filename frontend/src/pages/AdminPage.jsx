@@ -10,7 +10,7 @@ const THEME_OPTIONS = [
     description: 'Festive crimson, evergreen & gold palette with snowfall and golden sparkles.',
     swatches: ['#C81E32', '#0B2536', '#D99B16'],
     defaultBanner:
-      'Season’s Greetings! Merry Christmas & Happy New Year from Ola Shai Global Service Ltd.',
+      'Season’s Greetings! Merry Christmas & Happy New Year from Ola Shai Global Services Ltd.',
   },
   {
     id: 'christmas',
@@ -18,7 +18,7 @@ const THEME_OPTIONS = [
     description: 'Classic crimson red & pine green palette with gentle falling snow.',
     swatches: ['#C81E32', '#0B3624', '#FFFFFF'],
     defaultBanner:
-      'Merry Christmas from Ola Shai Global Service Ltd! Wishing you joy, peace & reliable power.',
+      'Merry Christmas from Ola Shai Global Services Ltd! Wishing you joy, peace & reliable power.',
   },
   {
     id: 'newyear',
@@ -26,12 +26,12 @@ const THEME_OPTIONS = [
     description: 'Midnight navy & champagne gold celebration theme with golden sparkles.',
     swatches: ['#D99B16', '#08132B', '#F5C451'],
     defaultBanner:
-      'Happy New Year from Ola Shai Global Service Ltd! Powering your biggest projects ahead.',
+      'Happy New Year from Ola Shai Global Services Ltd! Powering your biggest projects ahead.',
   },
   {
     id: 'default',
     name: 'Standard Brand Theme',
-    description: 'Original Ola Shai Global Service Ltd industrial orange & deep navy look.',
+    description: 'Original Ola Shai Global Services Ltd industrial orange & deep navy look.',
     swatches: ['#FF5E14', '#071936', '#F8FAFC'],
     defaultBanner: '',
   },
@@ -41,8 +41,8 @@ const DEFAULT_PASSCODE = import.meta.env.VITE_ADMIN_PASSCODE || 'olashai-admin-2
 
 export default function AdminPage({ themeConfig, onUpdateTheme }) {
   usePageSeo({
-    title: 'Admin Theme Control — Ola Shai Global Service Ltd',
-    description: 'Manage seasonal Christmas and New Year themes for Ola Shai Global Service Ltd.',
+    title: 'Admin Theme Control — Ola Shai Global Services Ltd',
+    description: 'Manage seasonal Christmas and New Year themes for Ola Shai Global Services Ltd.',
     path: '/admin',
     robots: 'noindex, nofollow',
   });

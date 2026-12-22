@@ -1,8 +1,8 @@
 const DEFAULT_MESSAGES = {
-  christmas: 'Merry Christmas from Ola Shai Global Service Ltd! Wishing you joy, peace & reliable power.',
-  newyear: 'Happy New Year from Ola Shai Global Service Ltd! Powering your biggest projects ahead.',
+  christmas: 'Merry Christmas from Ola Shai Global Services Ltd! Wishing you joy, peace & reliable power.',
+  newyear: 'Happy New Year from Ola Shai Global Services Ltd! Powering your biggest projects ahead.',
   christmas_newyear:
-    'Season’s Greetings! Merry Christmas & Happy New Year from Ola Shai Global Service Ltd.',
+    'Season’s Greetings! Merry Christmas & Happy New Year from Ola Shai Global Services Ltd.',
 };
 
 export default function FestiveBanner({ themeConfig }) {

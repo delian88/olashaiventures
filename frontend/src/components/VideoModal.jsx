@@ -28,7 +28,7 @@ export default function VideoModal({ open, onClose }) {
     >
       <div className="d-flex justify-content-between align-items-center p-3 border-bottom">
         <h1 id="video-dialog-title" className="h4 mb-0">
-          Ola Shai Global Service Ltd Overview
+          Ola Shai Global Services Ltd Overview
         </h1>
         <button
           type="button"
@@ -40,7 +40,7 @@ export default function VideoModal({ open, onClose }) {
       <div className="p-4 bg-dark text-white text-center">
         <img
           src="/img/ola-shai.jpg"
-          alt="Ola Shai Global Service Ltd Banner"
+          alt="Ola Shai Global Services Ltd Banner"
           className="img-fluid mb-3"
           style={{ maxHeight: '340px', objectFit: 'contain' }}
         />

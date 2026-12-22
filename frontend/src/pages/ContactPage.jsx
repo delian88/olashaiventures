@@ -14,9 +14,9 @@ const INITIAL_FORM = {
 
 export default function ContactPage({ siteData }) {
   usePageSeo({
-    title: 'Contact Us — Ola Shai Global Service Ltd | Ejigbo, Lagos State',
+    title: 'Contact Us — Ola Shai Global Services Ltd | Ejigbo, Lagos State',
     description:
-      'Contact Ola Shai Global Service Ltd at 5 Ona Iwamimo Street, Ejigbo, Lagos State, call +234 803 486 5147, or email info@olashaiventures.com for electrical and industrial engineering quotes.',
+      'Contact Ola Shai Global Services Ltd at 5 Ona Iwamimo Street, Ejigbo, Lagos State, call +234 803 486 5147, or email info@olashaiventures.com for electrical and industrial engineering quotes.',
     path: '/contact',
   });
 
@@ -138,7 +138,7 @@ export default function ContactPage({ siteData }) {
           <div className="row mb-5">
             <div className="col-12">
               <iframe
-                title="Ola Shai Global Service Ltd Office Location"
+                title="Ola Shai Global Services Ltd Office Location"
                 className="w-100"
                 src="https://www.google.com/maps?q=5+Ona+Iwamimo+Street+Ejigbo+Lagos&output=embed"
                 style={{ minHeight: '420px', border: 0 }}
@@ -197,7 +197,7 @@ export default function ContactPage({ siteData }) {
                 noValidate
               >
                 <span id="contact-form-title" className="visually-hidden">
-                  Send a message to Ola Shai Global Service Ltd
+                  Send a message to Ola Shai Global Services Ltd
                 </span>
 
                 <div className="honeypot-field" aria-hidden="true">

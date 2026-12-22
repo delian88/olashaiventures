@@ -6,9 +6,9 @@ import TeamSection from '../components/TeamSection';
 
 export default function AboutPage({ siteData }) {
   usePageSeo({
-    title: 'About Us — Ola Shai Global Service Ltd | 20+ Years Industrial Engineering',
+    title: 'About Us — Ola Shai Global Services Ltd | 20+ Years Industrial Engineering',
     description:
-      'Learn about Ola Shai Global Service Ltd, our leadership team, and 20+ years delivering electrical, power & energy, civil, mechanical, and oil & gas engineering in Lagos, Nigeria.',
+      'Learn about Ola Shai Global Services Ltd, our leadership team, and 20+ years delivering electrical, power & energy, civil, mechanical, and oil & gas engineering in Lagos, Nigeria.',
     path: '/about',
   });
 

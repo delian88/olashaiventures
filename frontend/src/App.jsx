@@ -17,14 +17,14 @@ import AdminPage from './pages/AdminPage';
 import { fallbackSiteData } from './data/fallbackSiteData';
 import { fetchSiteData, fetchThemeConfig } from './services/api';
 
-const THEME_STORAGE_KEY = 'olashai_theme_settings_v2';
+const THEME_STORAGE_KEY = 'olashai_theme_settings_v3';
 
 const DEFAULT_THEME_CONFIG = {
   enabled: true,
   activeTheme: 'christmas_newyear',
   showEffects: true,
   bannerText:
-    'Season’s Greetings! Merry Christmas & Happy New Year from Ola Shai Global Service Ltd.',
+    'Season’s Greetings! Merry Christmas & Happy New Year from Ola Shai Global Services Ltd.',
 };
 
 function loadInitialTheme() {
