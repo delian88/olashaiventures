@@ -9,7 +9,7 @@ export default function AboutSection({ company, capabilities }) {
             <Reveal variant="left">
               <div className="about-media-grid">
                 <div className="about-media-card">
-                  <img src={company.brandBanner} alt="Ola-Shai Ventures Brand" />
+                  <img src={company.brandBanner} alt="Ola Shai Global Service Ltd Brand" />
                 </div>
                 <div className="about-media-card about-media-card--offset">
                   <img src="/img/electric.jpg" alt="Industrial Electrical Engineering" />
@@ -31,7 +31,7 @@ export default function AboutSection({ company, capabilities }) {
             </Reveal>
             <Reveal variant="text" delay={100}>
               <p className="mb-4">
-                Ola-Shai Ventures delivers dependable electrical, power, civil, mechanical,
+                Ola Shai Global Service Ltd delivers dependable electrical, power, civil, mechanical,
                 and industrial engineering solutions built for safety, precision, and long-term
                 performance.
               </p>

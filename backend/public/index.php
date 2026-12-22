@@ -41,7 +41,7 @@ if ($method === 'GET') {
     match ($path) {
         '/', '/api', '/api/health' => Response::json([
             'ok' => true,
-            'service' => 'Ola-Shai Ventures PHP API',
+            'service' => 'Ola Shai Global Service Ltd PHP API',
             'timestamp' => gmdate('c'),
         ]),
         '/api/site-data' => Response::json([
@@ -186,7 +186,7 @@ if ($method === 'POST') {
 
         Response::json([
             'ok' => true,
-            'message' => 'Thank you for subscribing to Ola-Shai Ventures updates!',
+            'message' => 'Thank you for subscribing to Ola Shai Global Service Ltd updates!',
         ], 201);
     }
 

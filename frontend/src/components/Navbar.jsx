@@ -25,7 +25,7 @@ export default function Navbar({ company, onOpenQuote }) {
           <span className="brand-logo-wrap">
             <img
               src={company.logo}
-              alt="Ola-Shai Ventures Logo"
+              alt="Ola Shai Global Service Ltd Logo"
               className="brand-logo-badge"
               width="46"
               height="46"

@@ -1,4 +1,4 @@
-# Ola-Shai Ventures — Separated React (Vite) Frontend & PHP Backend
+# Ola Shai Global Service Ltd — Separated React (Vite) Frontend & PHP Backend
 
 Cloned and redesigned from `https://olashaiventures.netlify.app/` with all original branding, logo, layout, content, and images, architected with a cleanly separated **React + Vite** frontend and **PHP 8** REST API backend.
 

@@ -10,9 +10,9 @@ import TestimonialsSection from '../components/TestimonialsSection';
 
 export default function HomePage({ siteData, onOpenVideo, onOpenQuote }) {
   usePageSeo({
-    title: 'Ola-Shai Ventures — Electrical, Power & Industrial Engineering Solutions',
+    title: 'Ola Shai Global Service Ltd — Electrical, Power & Industrial Engineering Solutions',
     description:
-      'Ola-Shai Ventures is a leader in electrical, power & energy, civil, gas, mechanical, and water treatment engineering in Lagos, Nigeria with over 20 years of proven industrial experience.',
+      'Ola Shai Global Service Ltd is a leader in electrical, power & energy, civil, gas, mechanical, and water treatment engineering in Lagos, Nigeria with over 20 years of proven industrial experience.',
     path: '/',
   });
 

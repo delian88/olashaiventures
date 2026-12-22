@@ -11,7 +11,7 @@ export default function FeaturesSection({ features, onOpenVideo }) {
                 <img
                   className="img-fluid w-100 logo-flip"
                   src="/img/ola-shai-one.png"
-                  alt="Ola-Shai Ventures Industrial Emblem"
+                  alt="Ola Shai Global Service Ltd Industrial Emblem"
                   style={{ maxHeight: '360px', objectFit: 'contain' }}
                 />
                 <button
@@ -31,7 +31,7 @@ export default function FeaturesSection({ features, onOpenVideo }) {
             <Reveal variant="text">
               <span className="section-eyebrow">Why Choose Us</span>
               <h2 className="section-heading mb-4">
-                Few Reasons Why Clients Trust Ola-Shai Ventures
+                Few Reasons Why Clients Trust Ola Shai Global Service Ltd
               </h2>
             </Reveal>
 
