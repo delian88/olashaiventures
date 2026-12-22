@@ -105,7 +105,15 @@ if ($method === 'GET') {
                     'siteData' => CmsRepository::getAllSiteData($pdo),
                     'theme' => CmsRepository::getThemeSettings($pdo),
                     'inbox' => CmsRepository::getInbox($pdo),
+                    'analytics' => CmsRepository::getAnalytics($pdo),
                 ],
+            ]);
+        })(),
+        '/api/admin/analytics' => (function () use ($pdo) {
+            Auth::requireAdmin($pdo);
+            Response::json([
+                'ok' => true,
+                'data' => CmsRepository::getAnalytics($pdo),
             ]);
         })(),
         default => Response::error('Endpoint not found.', 404),
@@ -114,6 +122,16 @@ if ($method === 'GET') {
 
 if ($method === 'POST' || $method === 'PUT') {
     $body = readJsonBody();
+
+    // Public visitor page-view tracking
+    if ($path === '/api/analytics/track') {
+        $trackPath = Validator::cleanString($body['path'] ?? '/', 200);
+        $referrer = Validator::cleanString($body['referrer'] ?? '', 255);
+        $ua = (string) ($_SERVER['HTTP_USER_AGENT'] ?? '');
+        $ip = (string) ($_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
+        CmsRepository::recordPageView($pdo, $trackPath, $referrer, $ua, $ip);
+        Response::json(['ok' => true]);
+    }
 
     // Admin authentication endpoints
     if ($path === '/api/admin/login') {

@@ -112,3 +112,15 @@ CREATE TABLE IF NOT EXISTS newsletter_subscribers (
   email VARCHAR(180) NOT NULL UNIQUE,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS page_views (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  path VARCHAR(200) NOT NULL,
+  visitor_hash VARCHAR(64) NOT NULL,
+  device_type VARCHAR(30) NOT NULL DEFAULT 'Desktop',
+  source VARCHAR(40) NOT NULL DEFAULT 'Direct',
+  referrer VARCHAR(255) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_page_views_created (created_at),
+  INDEX idx_page_views_path (path)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

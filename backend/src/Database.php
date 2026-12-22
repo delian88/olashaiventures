@@ -163,6 +163,15 @@ final class Database
                 email VARCHAR(180) NOT NULL UNIQUE,
                 created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
             )",
+            "CREATE TABLE IF NOT EXISTS page_views (
+                id {$pk},
+                path VARCHAR(200) NOT NULL,
+                visitor_hash VARCHAR(64) NOT NULL,
+                device_type VARCHAR(30) NOT NULL DEFAULT 'Desktop',
+                source VARCHAR(40) NOT NULL DEFAULT 'Direct',
+                referrer VARCHAR(255) NOT NULL DEFAULT '',
+                created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+            )",
         ];
 
         foreach ($statements as $sql) {

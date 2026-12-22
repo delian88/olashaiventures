@@ -15,7 +15,7 @@ import ServicesPage from './pages/ServicesPage';
 import ContactPage from './pages/ContactPage';
 import AdminPage from './pages/AdminPage';
 import { fallbackSiteData } from './data/fallbackSiteData';
-import { fetchSiteData, fetchThemeConfig } from './services/api';
+import { fetchSiteData, fetchThemeConfig, trackPageView } from './services/api';
 
 const THEME_STORAGE_KEY = 'olashai_theme_settings_v3';
 
@@ -38,15 +38,18 @@ function loadInitialTheme() {
   }
 }
 
-function ScrollToTop() {
+function ScrollAndTrack() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
+    trackPageView(pathname);
   }, [pathname]);
   return null;
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  const isAdminRoute = pathname.startsWith('/admin');
   const [siteData, setSiteData] = useState(fallbackSiteData);
   const [themeConfig, setThemeConfig] = useState(loadInitialTheme);
   const [quoteOpen, setQuoteOpen] = useState(false);
@@ -100,11 +103,13 @@ export default function App() {
 
   return (
     <>
-      <ScrollToTop />
-      <FestiveOverlay themeConfig={themeConfig} />
-      <FestiveBanner themeConfig={themeConfig} />
-      <Topbar company={siteData.company} />
-      <Navbar company={siteData.company} onOpenQuote={() => setQuoteOpen(true)} />
+      <ScrollAndTrack />
+      {!isAdminRoute && <FestiveOverlay themeConfig={themeConfig} />}
+      {!isAdminRoute && <FestiveBanner themeConfig={themeConfig} />}
+      {!isAdminRoute && <Topbar company={siteData.company} />}
+      {!isAdminRoute && (
+        <Navbar company={siteData.company} onOpenQuote={() => setQuoteOpen(true)} />
+      )}
 
       <main>
         <Routes>
@@ -145,9 +150,11 @@ export default function App() {
         </Routes>
       </main>
 
-      <Footer company={siteData.company} onOpenQuote={() => setQuoteOpen(true)} />
-      <ChristmasTree themeConfig={themeConfig} />
-      <BackToTop />
+      {!isAdminRoute && (
+        <Footer company={siteData.company} onOpenQuote={() => setQuoteOpen(true)} />
+      )}
+      {!isAdminRoute && <ChristmasTree themeConfig={themeConfig} />}
+      {!isAdminRoute && <BackToTop />}
 
       <QuoteModal
         open={quoteOpen}

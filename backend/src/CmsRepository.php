@@ -247,6 +247,151 @@ final class CmsRepository
         ];
     }
 
+    public static function recordPageView(PDO $pdo, string $path, string $referrer, string $userAgent, string $ip): void
+    {
+        $cleanPath = '/' . ltrim(trim($path), '/');
+        if (strlen($cleanPath) > 200) {
+            $cleanPath = substr($cleanPath, 0, 200);
+        }
+        if (str_starts_with($cleanPath, '/admin')) {
+            return;
+        }
+
+        $uaLower = strtolower($userAgent);
+        $device = 'Desktop';
+        if (str_contains($uaLower, 'ipad') || str_contains($uaLower, 'tablet')) {
+            $device = 'Tablet';
+        } elseif (str_contains($uaLower, 'mobile') || str_contains($uaLower, 'android') || str_contains($uaLower, 'iphone')) {
+            $device = 'Mobile';
+        }
+
+        $refLower = strtolower($referrer);
+        $source = 'Direct';
+        if ($refLower !== '' && !str_contains($refLower, 'olashai.com') && !str_contains($refLower, 'localhost')) {
+            if (str_contains($refLower, 'google.') || str_contains($refLower, 'bing.') || str_contains($refLower, 'yahoo.') || str_contains($refLower, 'duckduckgo.')) {
+                $source = 'Search';
+            } elseif (str_contains($refLower, 'facebook.') || str_contains($refLower, 'instagram.') || str_contains($refLower, 't.co') || str_contains($refLower, 'twitter.') || str_contains($refLower, 'linkedin.') || str_contains($refLower, 'whatsapp')) {
+                $source = 'Social';
+            } else {
+                $source = 'Referral';
+            }
+        }
+
+        $visitorHash = hash('sha256', $ip . '|' . $userAgent . '|' . gmdate('Y-m-d'));
+
+        $stmt = $pdo->prepare(
+            'INSERT INTO page_views (path, visitor_hash, device_type, source, referrer) VALUES (:path, :hash, :device, :source, :ref)'
+        );
+        $stmt->execute([
+            ':path' => $cleanPath,
+            ':hash' => $visitorHash,
+            ':device' => $device,
+            ':source' => $source,
+            ':ref' => substr($referrer, 0, 255),
+        ]);
+    }
+
+    public static function getAnalytics(PDO $pdo): array
+    {
+        $totalViews = (int) $pdo->query('SELECT COUNT(*) FROM page_views')->fetchColumn();
+        $uniqueVisitors = (int) $pdo->query('SELECT COUNT(DISTINCT visitor_hash) FROM page_views')->fetchColumn();
+
+        $todayStr = gmdate('Y-m-d');
+        $todayStmt = $pdo->prepare('SELECT COUNT(*) FROM page_views WHERE created_at >= :today');
+        $todayStmt->execute([':today' => $todayStr . ' 00:00:00']);
+        $todayViews = (int) $todayStmt->fetchColumn();
+
+        $contactsCount = (int) $pdo->query('SELECT COUNT(*) FROM contact_messages')->fetchColumn();
+        $quotesCount = (int) $pdo->query('SELECT COUNT(*) FROM quote_requests')->fetchColumn();
+        $subscribersCount = (int) $pdo->query('SELECT COUNT(*) FROM newsletter_subscribers')->fetchColumn();
+
+        // Last 7 days daily series
+        $dailySeries = [];
+        for ($i = 6; $i >= 0; $i--) {
+            $day = gmdate('Y-m-d', strtotime("-{$i} days"));
+            $label = gmdate('D', strtotime("-{$i} days"));
+            $dayStmt = $pdo->prepare(
+                'SELECT COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors
+                 FROM page_views
+                 WHERE created_at >= :start AND created_at <= :end'
+            );
+            $dayStmt->execute([
+                ':start' => $day . ' 00:00:00',
+                ':end' => $day . ' 23:59:59',
+            ]);
+            $row = $dayStmt->fetch() ?: ['views' => 0, 'visitors' => 0];
+            $dailySeries[] = [
+                'date' => $day,
+                'label' => $label,
+                'views' => (int) $row['views'],
+                'visitors' => (int) $row['visitors'],
+            ];
+        }
+
+        // Top pages breakdown
+        $pageRows = $pdo->query(
+            'SELECT path, COUNT(*) AS views FROM page_views GROUP BY path ORDER BY views DESC LIMIT 5'
+        )->fetchAll();
+        $pageLabels = [
+            '/' => 'Home Page',
+            '/service' => 'Services',
+            '/about' => 'About Us',
+            '/contact' => 'Contact',
+        ];
+        $pageBreakdown = array_map(static function ($r) use ($totalViews, $pageLabels) {
+            $views = (int) $r['views'];
+            $pct = $totalViews > 0 ? round(($views / $totalViews) * 100, 1) : 0;
+            return [
+                'path' => $r['path'],
+                'label' => $pageLabels[$r['path']] ?? $r['path'],
+                'views' => $views,
+                'percent' => $pct,
+            ];
+        }, $pageRows);
+
+        // Device breakdown
+        $deviceRows = $pdo->query(
+            'SELECT device_type, COUNT(*) AS count FROM page_views GROUP BY device_type ORDER BY count DESC'
+        )->fetchAll();
+        $deviceBreakdown = array_map(static function ($r) use ($totalViews) {
+            $count = (int) $r['count'];
+            return [
+                'label' => $r['device_type'],
+                'count' => $count,
+                'percent' => $totalViews > 0 ? round(($count / $totalViews) * 100) : 0,
+            ];
+        }, $deviceRows);
+
+        // Source breakdown
+        $sourceRows = $pdo->query(
+            'SELECT source, COUNT(*) AS count FROM page_views GROUP BY source ORDER BY count DESC'
+        )->fetchAll();
+        $sourceBreakdown = array_map(static function ($r) use ($totalViews) {
+            $count = (int) $r['count'];
+            return [
+                'label' => $r['source'],
+                'count' => $count,
+                'percent' => $totalViews > 0 ? round(($count / $totalViews) * 100) : 0,
+            ];
+        }, $sourceRows);
+
+        return [
+            'summary' => [
+                'totalViews' => $totalViews,
+                'uniqueVisitors' => $uniqueVisitors,
+                'todayViews' => $todayViews,
+                'totalLeads' => $contactsCount + $quotesCount,
+                'contactsCount' => $contactsCount,
+                'quotesCount' => $quotesCount,
+                'subscribersCount' => $subscribersCount,
+            ],
+            'dailySeries' => $dailySeries,
+            'pageBreakdown' => $pageBreakdown,
+            'deviceBreakdown' => $deviceBreakdown,
+            'sourceBreakdown' => $sourceBreakdown,
+        ];
+    }
+
     public static function getHeroSlides(PDO $pdo): array
     {
         $rows = $pdo->query('SELECT id, eyebrow, title, image, cta_label, cta_link FROM hero_slides ORDER BY sort_order ASC, id ASC')->fetchAll();

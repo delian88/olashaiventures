@@ -95,3 +95,21 @@ export async function saveThemeConfig(config, token) {
     body: JSON.stringify(config),
   });
 }
+
+export function trackPageView(path) {
+  const apiBase = (import.meta.env.VITE_API_BASE_URL || '').trim();
+  const shouldTrack =
+    Boolean(apiBase) || import.meta.env.VITE_ENABLE_API_HYDRATION === 'true';
+  if (!shouldTrack || path.startsWith('/admin')) return;
+
+  const url = `${API_BASE}/api/analytics/track`;
+  fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      path,
+      referrer: typeof document !== 'undefined' ? document.referrer || '' : '',
+    }),
+    keepalive: true,
+  }).catch(() => {});
+}
