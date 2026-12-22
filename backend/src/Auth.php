@@ -22,7 +22,8 @@ final class Auth
         $pdo->exec("DELETE FROM admin_sessions WHERE expires_at < CURRENT_TIMESTAMP");
 
         $token = bin2hex(random_bytes(32));
-        $expiresAt = gmdate('Y-m-d H:i:s', time() + 86400);
+        // Persistent session until explicit logout (10-year horizon)
+        $expiresAt = gmdate('Y-m-d H:i:s', time() + 315360000);
 
         $ins = $pdo->prepare(
             'INSERT INTO admin_sessions (token, admin_id, expires_at) VALUES (:token, :admin_id, :expires_at)'

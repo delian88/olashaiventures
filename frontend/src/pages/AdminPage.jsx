@@ -12,6 +12,7 @@ import {
 } from '../services/api';
 
 const TOKEN_KEY = 'olashai_admin_token';
+const ADMIN_USER_KEY = 'olashai_admin_user';
 
 const THEME_OPTIONS = [
   {
@@ -95,8 +96,15 @@ export default function AdminPage({
     robots: 'noindex, nofollow',
   });
 
-  const [token, setToken] = useState(() => sessionStorage.getItem(TOKEN_KEY) || '');
-  const [adminUser, setAdminUser] = useState(null);
+  const [token, setToken] = useState(() => localStorage.getItem(TOKEN_KEY) || '');
+  const [adminUser, setAdminUser] = useState(() => {
+    try {
+      const saved = localStorage.getItem(ADMIN_USER_KEY);
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
   const [email, setEmail] = useState('info@olashai.com');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -126,6 +134,7 @@ export default function AdminPage({
     try {
       const data = await fetchAdminDashboard(activeToken);
       setAdminUser(data.admin);
+      localStorage.setItem(ADMIN_USER_KEY, JSON.stringify(data.admin));
       if (data.siteData) {
         setDraftSite(data.siteData);
         onUpdateSiteData(data.siteData);
@@ -140,10 +149,13 @@ export default function AdminPage({
       if (data.analytics) {
         setAnalytics(data.analytics);
       }
-    } catch {
-      sessionStorage.removeItem(TOKEN_KEY);
-      setToken('');
-      setAdminUser(null);
+    } catch (err) {
+      if (err?.status === 401) {
+        localStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(ADMIN_USER_KEY);
+        setToken('');
+        setAdminUser(null);
+      }
     } finally {
       setRefreshing(false);
     }
@@ -160,7 +172,8 @@ export default function AdminPage({
     setAuthLoading(true);
     try {
       const data = await adminLogin(email.trim(), password);
-      sessionStorage.setItem(TOKEN_KEY, data.token);
+      localStorage.setItem(TOKEN_KEY, data.token);
+      localStorage.setItem(ADMIN_USER_KEY, JSON.stringify(data.admin));
       setToken(data.token);
       setAdminUser(data.admin);
       setPassword('');
@@ -175,7 +188,8 @@ export default function AdminPage({
     if (token) {
       await adminLogout(token).catch(() => {});
     }
-    sessionStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(ADMIN_USER_KEY);
     setToken('');
     setAdminUser(null);
     setStatus({ type: '', message: '' });
