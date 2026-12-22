@@ -1,0 +1,85 @@
+name: CI/CD Deploy to cPanel
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: cpanel-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    name: Build Frontend, Lint PHP & Deploy via SFTP
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - name: Lint PHP backend
+        run: |
+          find backend -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build React + Vite frontend
+        working-directory: frontend
+        env:
+          VITE_ENABLE_API_HYDRATION: 'true'
+        run: npm run build
+
+      - name: Assemble cPanel deploy bundle
+        run: |
+          rm -rf deploy_bundle
+          mkdir -p deploy_bundle/api/storage
+          cp -r frontend/dist/. deploy_bundle/
+          cp deploy/cpanel/.htaccess deploy_bundle/.htaccess
+          cp -r backend/public deploy_bundle/api/public
+          cp -r backend/src deploy_bundle/api/src
+          cp backend/storage/.gitkeep deploy_bundle/api/storage/.gitkeep
+
+      - name: Install lftp
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lftp
+
+      - name: Deploy bundle to cPanel via SFTP
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          REMOTE_PATH: ${{ secrets.DEPLOY_REMOTE_PATH || 'public_html' }}
+        run: |
+          lftp --env-password -u "$SFTP_USERNAME" -p "$SFTP_PORT" "sftp://$SFTP_HOST" <<EOF
+          set sftp:auto-confirm yes
+          set net:timeout 30
+          set net:max-retries 3
+          set net:reconnect-interval-base 5
+          mkdir -p "$REMOTE_PATH"
+          mirror --reverse --verbose --parallel=4 --delete \
+            --exclude-glob "api/storage/*.json" \
+            --exclude-glob "api/.env" \
+            --exclude-glob ".well-known/**" \
+            --exclude-glob "cgi-bin/**" \
+            deploy_bundle "$REMOTE_PATH"
+          bye
+          EOF

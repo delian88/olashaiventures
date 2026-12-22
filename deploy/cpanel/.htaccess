@@ -1,0 +1,20 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Block direct public access to backend source and JSON storage
+  RewriteRule ^api/(src|storage)/ - [F,L]
+
+  # Route all /api/* requests to the PHP backend front controller
+  RewriteRule ^api(/.*)?$ api/public/index.php [QSA,L]
+
+  # Serve existing static files and directories directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # React Router SPA fallback
+  RewriteRule ^ index.html [L]
+</IfModule>

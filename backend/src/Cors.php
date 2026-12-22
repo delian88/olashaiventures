@@ -8,7 +8,7 @@ final class Cors
 {
     public static function apply(): void
     {
-        $allowedOriginsEnv = getenv('ALLOWED_ORIGINS') ?: 'http://localhost:5173,http://127.0.0.1:5173';
+        $allowedOriginsEnv = getenv('ALLOWED_ORIGINS') ?: 'http://localhost:5173,http://127.0.0.1:5173,https://olashai.com,https://www.olashai.com,https://olashaiventure.vercel.app';
         $allowedOrigins = array_map('trim', explode(',', $allowedOriginsEnv));
         $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 
