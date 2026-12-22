@@ -54,6 +54,7 @@ jobs:
           cp deploy/cpanel/.htaccess deploy_bundle/.htaccess
           cp -r backend/public deploy_bundle/api/public
           cp -r backend/src deploy_bundle/api/src
+          cp -r backend/database deploy_bundle/api/database
           cp backend/storage/.gitkeep deploy_bundle/api/storage/.gitkeep
 
       - name: Install lftp
@@ -77,6 +78,7 @@ jobs:
           mkdir -p "$REMOTE_PATH"
           mirror --reverse --verbose --parallel=4 --delete \
             --exclude-glob "api/storage/*.json" \
+            --exclude-glob "api/storage/*.sqlite*" \
             --exclude-glob "api/.env" \
             --exclude-glob ".well-known/**" \
             --exclude-glob "cgi-bin/**" \

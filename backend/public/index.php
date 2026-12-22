@@ -2,20 +2,28 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/../src/Env.php';
 require_once __DIR__ . '/../src/Cors.php';
 require_once __DIR__ . '/../src/Response.php';
 require_once __DIR__ . '/../src/Validator.php';
 require_once __DIR__ . '/../src/Storage.php';
 require_once __DIR__ . '/../src/SiteData.php';
 require_once __DIR__ . '/../src/ThemeSettings.php';
+require_once __DIR__ . '/../src/Database.php';
+require_once __DIR__ . '/../src/Auth.php';
+require_once __DIR__ . '/../src/CmsRepository.php';
+require_once __DIR__ . '/../src/SmtpMailer.php';
 
+use OlaShai\Auth;
+use OlaShai\CmsRepository;
 use OlaShai\Cors;
+use OlaShai\Database;
+use OlaShai\Env;
 use OlaShai\Response;
-use OlaShai\SiteData;
-use OlaShai\Storage;
-use OlaShai\ThemeSettings;
+use OlaShai\SmtpMailer;
 use OlaShai\Validator;
 
+Env::load();
 Cors::apply();
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
@@ -35,46 +43,135 @@ function readJsonBody(): array
     return $decoded;
 }
 
-$storage = new Storage();
+try {
+    $pdo = Database::connection();
+} catch (\Throwable $e) {
+    Response::error('Database connection failed: ' . $e->getMessage(), 500);
+}
 
 if ($method === 'GET') {
     match ($path) {
         '/', '/api', '/api/health' => Response::json([
             'ok' => true,
             'service' => 'Ola Shai Global Services Ltd PHP API',
+            'database' => Database::driver(),
             'timestamp' => gmdate('c'),
         ]),
         '/api/site-data' => Response::json([
             'ok' => true,
-            'data' => SiteData::all(),
+            'data' => CmsRepository::getAllSiteData($pdo),
         ]),
         '/api/services' => Response::json([
             'ok' => true,
-            'data' => SiteData::services(),
+            'data' => CmsRepository::getServices($pdo),
         ]),
         '/api/projects' => Response::json([
             'ok' => true,
-            'data' => SiteData::projects(),
+            'data' => CmsRepository::getProjects($pdo),
         ]),
         '/api/team' => Response::json([
             'ok' => true,
-            'data' => SiteData::team(),
+            'data' => CmsRepository::getTeam($pdo),
         ]),
         '/api/testimonials' => Response::json([
             'ok' => true,
-            'data' => SiteData::testimonials(),
+            'data' => CmsRepository::getTestimonials($pdo),
         ]),
         '/api/theme' => Response::json([
             'ok' => true,
-            'data' => ThemeSettings::get($storage),
+            'data' => CmsRepository::getThemeSettings($pdo),
         ]),
+        '/api/admin/me' => (function () use ($pdo) {
+            $admin = Auth::requireAdmin($pdo);
+            Response::json([
+                'ok' => true,
+                'admin' => [
+                    'id' => $admin['id'],
+                    'email' => $admin['email'],
+                    'name' => $admin['name'],
+                ],
+            ]);
+        })(),
+        '/api/admin/dashboard' => (function () use ($pdo) {
+            $admin = Auth::requireAdmin($pdo);
+            Response::json([
+                'ok' => true,
+                'data' => [
+                    'admin' => [
+                        'id' => $admin['id'],
+                        'email' => $admin['email'],
+                        'name' => $admin['name'],
+                    ],
+                    'siteData' => CmsRepository::getAllSiteData($pdo),
+                    'theme' => CmsRepository::getThemeSettings($pdo),
+                    'inbox' => CmsRepository::getInbox($pdo),
+                ],
+            ]);
+        })(),
         default => Response::error('Endpoint not found.', 404),
     };
 }
 
-if ($method === 'POST') {
+if ($method === 'POST' || $method === 'PUT') {
     $body = readJsonBody();
 
+    // Admin authentication endpoints
+    if ($path === '/api/admin/login') {
+        $email = Validator::cleanString($body['email'] ?? '', 180);
+        $password = is_string($body['password'] ?? null) ? $body['password'] : '';
+
+        if ($email === '' || $password === '') {
+            Response::error('Email and password are required.', 422);
+        }
+
+        $session = Auth::login($pdo, $email, $password);
+        if ($session === null) {
+            Response::error('Invalid admin email or password.', 401);
+        }
+
+        Response::json([
+            'ok' => true,
+            'message' => 'Signed in successfully.',
+            'data' => $session,
+        ]);
+    }
+
+    if ($path === '/api/admin/logout') {
+        Auth::logout($pdo, Auth::extractBearerToken());
+        Response::json(['ok' => true, 'message' => 'Signed out.']);
+    }
+
+    // Admin CMS section update: POST/PUT /api/admin/section/<section>
+    if (preg_match('#^/api/admin/section/([a-zA-Z]+)$#', $path, $matches)) {
+        Auth::requireAdmin($pdo);
+        $section = $matches[1];
+        $payload = $body['data'] ?? $body;
+
+        try {
+            $updated = CmsRepository::updateSection($pdo, $section, $payload);
+        } catch (\InvalidArgumentException $e) {
+            Response::error($e->getMessage(), 422);
+        }
+
+        Response::json([
+            'ok' => true,
+            'message' => ucfirst($section) . ' section updated successfully.',
+            'data' => $updated,
+        ]);
+    }
+
+    // Admin theme update
+    if ($path === '/api/admin/theme') {
+        Auth::requireAdmin($pdo);
+        $updated = CmsRepository::saveThemeSettings($pdo, $body);
+        Response::json([
+            'ok' => true,
+            'message' => 'Theme settings updated successfully.',
+            'data' => $updated,
+        ]);
+    }
+
+    // Public form submissions
     if (Validator::isHoneypotTriggered($body)) {
         Response::json([
             'ok' => true,
@@ -106,17 +203,29 @@ if ($method === 'POST') {
             Response::error('Please correct the highlighted fields.', 422, $errors);
         }
 
-        $saved = $storage->append('contacts', [
-            'name' => $name,
-            'email' => $email,
-            'subject' => $subject,
-            'message' => $message,
+        $confirmationSent = SmtpMailer::sendContactConfirmation($email, $name, $subject, $message);
+
+        $stmt = $pdo->prepare(
+            'INSERT INTO contact_messages (name, email, subject, message, confirmation_sent)
+             VALUES (:name, :email, :subject, :message, :confirmation_sent)'
+        );
+        $stmt->execute([
+            ':name' => $name,
+            ':email' => $email,
+            ':subject' => $subject,
+            ':message' => $message,
+            ':confirmation_sent' => $confirmationSent ? 1 : 0,
         ]);
 
         Response::json([
             'ok' => true,
-            'message' => 'Thank you for reaching out! Our team will respond shortly.',
-            'data' => ['id' => $saved['id']],
+            'message' => $confirmationSent
+                ? 'Thank you for reaching out! A confirmation email has been sent to your inbox.'
+                : 'Thank you for reaching out! Your message has been saved and our team will respond shortly.',
+            'data' => [
+                'id' => (int) $pdo->lastInsertId(),
+                'emailConfirmationSent' => $confirmationSent,
+            ],
         ], 201);
     }
 
@@ -148,18 +257,30 @@ if ($method === 'POST') {
             Response::error('Please correct the highlighted fields.', 422, $errors);
         }
 
-        $saved = $storage->append('quotes', [
-            'name' => $name,
-            'email' => $email,
-            'phone' => $phone,
-            'service' => $service,
-            'details' => $details,
+        $confirmationSent = SmtpMailer::sendQuoteConfirmation($email, $name, $phone, $service, $details);
+
+        $stmt = $pdo->prepare(
+            'INSERT INTO quote_requests (name, email, phone, service, details, confirmation_sent)
+             VALUES (:name, :email, :phone, :service, :details, :confirmation_sent)'
+        );
+        $stmt->execute([
+            ':name' => $name,
+            ':email' => $email,
+            ':phone' => $phone,
+            ':service' => $service,
+            ':details' => $details,
+            ':confirmation_sent' => $confirmationSent ? 1 : 0,
         ]);
 
         Response::json([
             'ok' => true,
-            'message' => 'Quote request submitted! We will contact you with an estimate.',
-            'data' => ['id' => $saved['id']],
+            'message' => $confirmationSent
+                ? 'Quote request submitted! A confirmation email has been sent to your inbox.'
+                : 'Quote request submitted! We will contact you with an estimate.',
+            'data' => [
+                'id' => (int) $pdo->lastInsertId(),
+                'emailConfirmationSent' => $confirmationSent,
+            ],
         ], 201);
     }
 
@@ -172,38 +293,22 @@ if ($method === 'POST') {
             ]);
         }
 
-        $existing = $storage->all('newsletter');
-        foreach ($existing as $entry) {
-            if (isset($entry['email']) && strtolower((string) $entry['email']) === $email) {
-                Response::json([
-                    'ok' => true,
-                    'message' => 'You are already subscribed to our newsletter.',
-                ]);
-            }
+        $check = $pdo->prepare('SELECT COUNT(*) FROM newsletter_subscribers WHERE LOWER(email) = LOWER(:email)');
+        $check->execute([':email' => $email]);
+        if ((int) $check->fetchColumn() > 0) {
+            Response::json([
+                'ok' => true,
+                'message' => 'You are already subscribed to our newsletter.',
+            ]);
         }
 
-        $storage->append('newsletter', ['email' => $email]);
+        $ins = $pdo->prepare('INSERT INTO newsletter_subscribers (email) VALUES (:email)');
+        $ins->execute([':email' => $email]);
 
         Response::json([
             'ok' => true,
             'message' => 'Thank you for subscribing to Ola Shai Global Services Ltd updates!',
         ], 201);
-    }
-
-    if ($path === '/api/admin/theme') {
-        $expectedKey = getenv('ADMIN_SECRET') ?: 'olashai-admin-2026';
-        $providedKey = $_SERVER['HTTP_X_ADMIN_KEY'] ?? (is_string($body['adminKey'] ?? null) ? $body['adminKey'] : '');
-
-        if (!hash_equals($expectedKey, (string) $providedKey)) {
-            Response::error('Invalid admin passcode.', 401);
-        }
-
-        $updated = ThemeSettings::save($storage, $body);
-        Response::json([
-            'ok' => true,
-            'message' => 'Theme settings updated successfully.',
-            'data' => $updated,
-        ]);
     }
 
     Response::error('Endpoint not found.', 404);

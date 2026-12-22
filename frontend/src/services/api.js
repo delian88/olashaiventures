@@ -57,12 +57,41 @@ export async function fetchThemeConfig() {
   return res.data;
 }
 
-export async function saveThemeConfig(config, adminKey) {
+export async function adminLogin(email, password) {
+  const res = await request('/api/admin/login', {
+    method: 'POST',
+    body: JSON.stringify({ email, password }),
+  });
+  return res.data;
+}
+
+export async function adminLogout(token) {
+  return request('/api/admin/logout', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+  });
+}
+
+export async function fetchAdminDashboard(token) {
+  const res = await request('/api/admin/dashboard', {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  return res.data;
+}
+
+export async function saveAdminSection(token, section, data) {
+  const res = await request(`/api/admin/section/${section}`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ data }),
+  });
+  return res;
+}
+
+export async function saveThemeConfig(config, token) {
   return request('/api/admin/theme', {
     method: 'POST',
-    headers: {
-      'X-Admin-Key': adminKey,
-    },
-    body: JSON.stringify({ ...config, adminKey }),
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify(config),
   });
 }

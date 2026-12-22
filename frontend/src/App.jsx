@@ -125,6 +125,8 @@ export default function App() {
             path="/admin"
             element={
               <AdminPage
+                siteData={siteData}
+                onUpdateSiteData={setSiteData}
                 themeConfig={themeConfig}
                 onUpdateTheme={handleUpdateTheme}
               />

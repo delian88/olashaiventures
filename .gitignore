@@ -3,4 +3,5 @@ dist/
 .env
 .env.local
 backend/storage/*.json
+backend/storage/*.sqlite*
 !backend/storage/.gitkeep
