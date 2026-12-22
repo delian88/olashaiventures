@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://olashaiventure.vercel.app/sitemap.xml
+Sitemap: https://olashai.com/sitemap.xml

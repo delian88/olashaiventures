@@ -1,0 +1,21 @@
+{
+  "name": "Ola Shai Global Services Ltd",
+  "short_name": "Ola Shai",
+  "description": "Leader in electrical, power & energy, civil, gas, mechanical, and water treatment engineering solutions in Lagos, Nigeria.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#071936",
+  "theme_color": "#071936",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

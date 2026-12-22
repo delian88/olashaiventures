@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const SITE_URL = 'https://olashaiventure.vercel.app';
+const SITE_URL = 'https://olashai.com';
 const DEFAULT_IMAGE = `${SITE_URL}/img/og-preview.png`;
 
 function setMeta(selector, attrName, attrValue, content) {
